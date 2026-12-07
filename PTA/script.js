@@ -139,7 +139,7 @@
     }, CLOSE_ANIM_MS);
   }
 
-  /* Satu panel pada satu masa — elak beberapa iframe Office berat serentak. */
+  /* Tutup semua panel (kecuali yang dikecualikan). */
   function closeAllPanels(except) {
     Array.prototype.forEach.call(document.querySelectorAll('.doc-panel:not([hidden])'), function (panel) {
       if (panel !== except) {
@@ -238,7 +238,6 @@
         return;
       }
 
-      closeAllPanels(panel);
       cancelClose(panel);
       mountPreview(trigger, panel);
       panel.hidden = false;
@@ -261,13 +260,14 @@
       return;
     }
 
-    var open = document.querySelector('.doc-panel:not([hidden])');
-    if (!open) {
+    var openPanels = document.querySelectorAll('.doc-panel:not([hidden])');
+    if (!openPanels.length) {
       return;
     }
 
-    var trigger = document.querySelector('[data-preview="' + open.id + '"]');
-    closePanel(open);
+    var last = openPanels[openPanels.length - 1];
+    var trigger = document.querySelector('[data-preview="' + last.id + '"]');
+    closeAllPanels(null);
     if (trigger) {
       trigger.focus();
     }
