@@ -59,12 +59,12 @@
   var smallScreen = window.matchMedia('(max-width: 640px)');
 
   /*
-   * Di telefon, bingkai Office Online sempit dan susah diskrol.
-   * Jadi pautan Pratonton dibiarkan membuka paparan penuh dalam tab baharu
-   * (perilaku asal <a target="_blank">), bukan panel dalam halaman.
+   * Pratonton dibuka inline (panel di bawah baris) pada semua saiz skrin.
+   * Pautan "Buka dalam tab baharu" kekal ada sebagai pilihan jika bingkai
+   * Office Online rasa sempit pada telefon.
    */
   function useInlinePreview() {
-    return !smallScreen.matches;
+    return true;
   }
 
   function setExpanded(trigger, expanded) {
@@ -148,28 +148,12 @@
     });
   }
 
-  /*
-   * Di telefon, Pratonton ialah pautan biasa ke tab baharu. Jadi
-   * aria-expanded / aria-controls mesti dibuang supaya pembaca skrin
-   * tidak mengumumkan butang "collapsed" yang tidak akan terbuka.
-   */
+  /* Pastikan aria-expanded/controls sentiasa sepadan dengan keadaan panel. */
   function syncPreviewSemantics() {
-    var inline = useInlinePreview();
-
     Array.prototype.forEach.call(triggers, function (trigger) {
       var panel = document.getElementById(trigger.getAttribute('data-preview'));
-
-      if (inline) {
-        trigger.setAttribute('aria-controls', trigger.getAttribute('data-preview'));
-        setExpanded(trigger, panel ? (!panel.hidden && !panel.classList.contains('is-closing')) : false);
-      } else {
-        trigger.removeAttribute('aria-expanded');
-        trigger.removeAttribute('aria-controls');
-        var label = trigger.querySelector('.btn-label');
-        if (label) {
-          label.textContent = 'Pratonton';
-        }
-      }
+      trigger.setAttribute('aria-controls', trigger.getAttribute('data-preview'));
+      setExpanded(trigger, panel ? (!panel.hidden && !panel.classList.contains('is-closing')) : false);
     });
   }
 
@@ -259,6 +243,7 @@
       mountPreview(trigger, panel);
       panel.hidden = false;
       setExpanded(trigger, true);
+      panel.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
   });
 
