@@ -2,171 +2,211 @@
 <html lang="ms">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dokumen PTA Viewer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dokumen PTA — Projek Tahun Akhir</title>
+  <meta name="description" content="Indeks dokumen Projek Tahun Akhir: Gantt chart, laporan, slaid pembentangan dan buku log.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/zahiruddin0/HTML-2/refs/heads/main/PROFILE%20ZAHIRUDDIN/ZAHIRUDDIN.jpg">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('pta-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        root.dataset.theme = theme;
+      } catch (error) {
+        root.dataset.theme = 'dark';
+      }
+    })();
+  </script>
 </head>
 <body>
 
-  <div class="bg-gradient"></div>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-  <div class="noise"></div>
+  <a class="skip-link" href="#dokumen">Lompat ke senarai dokumen</a>
 
-  <!-- Theme Toggle -->
-  <button class="theme-toggle" id="themeToggle" aria-label="Tukar tema">
-    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  <div class="surface" aria-hidden="true"></div>
+
+  <button class="theme-toggle" id="themeToggle" type="button">
+    <svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <span class="sr-only" id="themeToggleLabel">Tukar kepada tema cerah</span>
   </button>
 
-  <div class="container">
+  <div class="page">
 
-    <header class="header">
-      <div class="header-badge">
-        <span class="dot"></span>
-        PTA Document Hub
-      </div>
-      <h1>PROJEK TAHUN AKHIR</h1>
-      <p>Paparan & muat turun dokumen projek di sini</p>
+    <header class="masthead">
+      <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>PTA · Sesi 2026</p>
+      <h1>Projek <em>Tahun Akhir</em></h1>
+      <p class="deck">Empat dokumen projek: jadual Gantt, laporan, slaid pembentangan dan buku log. Pratonton dibuka dalam halaman ini; fail asal boleh dimuat turun terus.</p>
+
+      <dl class="facts">
+        <div class="fact"><dt>Dokumen</dt><dd>4</dd></div>
+        <div class="fact"><dt>Format</dt><dd>XLSX · DOCX · PPTX</dd></div>
+        <div class="fact"><dt>Dikemas kini</dt><dd><time datetime="2026-12-08">8 Dis 2026</time></dd></div>
+      </dl>
+
+      <nav class="jump" aria-label="Indeks dokumen">
+        <a href="#dok-1"><span class="jump-no">01</span>Gantt Chart</a>
+        <a href="#dok-2"><span class="jump-no">02</span>Laporan</a>
+        <a href="#dok-3"><span class="jump-no">03</span>Slaid</a>
+        <a href="#dok-4"><span class="jump-no">04</span>Buku Log</a>
+      </nav>
     </header>
 
-    <!-- 1. Gantt Chart PTA -->
-    <div class="glass-card">
-      <div class="card-top">
-        <div class="card-info">
-          <div class="card-icon excel">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M8 17h2"/><path d="M14 13h2"/><path d="M14 17h2"/></svg>
+    <main class="documents" id="dokumen">
+
+      <article class="doc" id="dok-1" aria-labelledby="dok-1-title">
+        <div class="doc-head">
+          <p class="doc-no" aria-hidden="true">01</p>
+          <div class="doc-title">
+            <h2 id="dok-1-title">Gantt Chart PTA</h2>
+            <p class="doc-note">Jadual pelaksanaan projek.</p>
           </div>
-          <div class="card-text">
-            <h3>Gantt Chart PTA</h3>
-            <span class="format-badge excel">XLSX</span>
-          </div>
-        </div>
-        <div class="card-number">01</div>
-      </div>
-
-      <div class="iframe-wrapper">
-        <iframe src="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/2-Gantt-Chart-PTA%20V3.xlsx" loading="lazy"></iframe>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="card-actions">
-        <a class="btn btn-preview" href="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/2-Gantt-Chart-PTA%20V3.xlsx" target="_blank">
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-          Preview Penuh
-        </a>
-        <a class="btn btn-download" href="https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/2-Gantt-Chart-PTA%20-%20FINAL.xlsx" target="_blank">
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-          Muat Turun
-        </a>
-      </div>
-    </div>
-
-    <!-- 2. Laporan Bab 1 & 3 -->
-    <div class="glass-card">
-      <div class="card-top">
-        <div class="card-info">
-          <div class="card-icon word">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
-          </div>
-          <div class="card-text">
-            <h3>Laporan Bab 1 & 3</h3>
-            <span class="format-badge word">DOCX</span>
+          <dl class="doc-meta">
+            <div><dt>Format</dt><dd><span class="tag tag-xlsx"><span class="tag-dot" aria-hidden="true"></span>XLSX</span></dd></div>
+            <div><dt>Saiz</dt><dd>15 KB</dd></div>
+            <div class="meta-file"><dt>Fail</dt><dd>2-Gantt-Chart-PTA V3.xlsx</dd></div>
+          </dl>
+          <div class="doc-actions">
+            <a class="btn btn-quiet" href="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/2-Gantt-Chart-PTA%20V3.xlsx" target="_blank" rel="noopener" data-preview="panel-1" aria-expanded="false" aria-controls="panel-1"><span class="btn-label">Pratonton</span></a>
+            <a class="btn btn-solid" href="https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/2-Gantt-Chart-PTA%20V3.xlsx" target="_blank" rel="noopener">Muat turun</a>
           </div>
         </div>
-        <div class="card-number">02</div>
-      </div>
 
-      <div class="iframe-wrapper">
-        <iframe src="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/LAPORAN_AUTOMATIC_HEADLAMP_format_baharu_V2-%20FINAL.docx" loading="lazy"></iframe>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="card-actions">
-        <a class="btn btn-preview" href="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/AUTOMATIC%20HEADLAMP%20v5%20ringkas.docx" target="_blank">
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-          Preview Penuh
-        </a>
-        <a class="btn btn-download" href="https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/AUTOMATIC%20HEADLAMP%20v5%20ringkas.docx" target="_blank">
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-          Muat Turun
-        </a>
-      </div>
-    </div>
-
-    <!-- 3. Slide Pembentangan PTA -->
-    <div class="glass-card">
-      <div class="card-top">
-        <div class="card-info">
-          <div class="card-icon ppt">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><polygon points="10 8 8 12 12 16 10 16 8 12 10 8"/></svg>
+        <div class="doc-panel" id="panel-1" hidden data-src="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/2-Gantt-Chart-PTA%20V3.xlsx">
+          <div class="frame" data-state="loading">
+            <div class="skeleton" aria-hidden="true">
+              <span class="sk sk-head"></span>
+              <span class="sk sk-sub"></span>
+              <span class="sk sk-block"></span>
+              <span class="sk sk-line"></span>
+              <span class="sk sk-line sk-short"></span>
+            </div>
+            <p class="frame-status sr-only" role="status"></p>
           </div>
-          <div class="card-text">
-            <h3>Slide Pembentangan PTA</h3>
-            <span class="format-badge ppt">PPTX</span>
+          <p class="frame-foot">
+            <span><code>2-Gantt-Chart-PTA V3.xlsx</code></span>
+            <a href="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/2-Gantt-Chart-PTA%20V3.xlsx" target="_blank" rel="noopener">Buka dalam tab baharu</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="doc" id="dok-2" aria-labelledby="dok-2-title">
+        <div class="doc-head">
+          <p class="doc-no" aria-hidden="true">02</p>
+          <div class="doc-title">
+            <h2 id="dok-2-title">Laporan Bab 1 &amp; 3</h2>
+            <p class="doc-note">Bab 1 dan Bab 3 laporan projek.</p>
+          </div>
+          <dl class="doc-meta">
+            <div><dt>Format</dt><dd><span class="tag tag-docx"><span class="tag-dot" aria-hidden="true"></span>DOCX</span></dd></div>
+            <div><dt>Saiz</dt><dd>3.8 MB</dd></div>
+            <div class="meta-file"><dt>Fail</dt><dd>LAPORAN_AUTOMATIC_HEADLAMP_format_baharu_V2- FINAL.docx</dd></div>
+          </dl>
+          <div class="doc-actions">
+            <a class="btn btn-quiet" href="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/LAPORAN_AUTOMATIC_HEADLAMP_format_baharu_V2-%20FINAL.docx" target="_blank" rel="noopener" data-preview="panel-2" aria-expanded="false" aria-controls="panel-2"><span class="btn-label">Pratonton</span></a>
+            <a class="btn btn-solid" href="https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/LAPORAN_AUTOMATIC_HEADLAMP_format_baharu_V2-%20FINAL.docx" target="_blank" rel="noopener">Muat turun</a>
           </div>
         </div>
-        <div class="card-number">03</div>
-      </div>
 
-      <div class="iframe-wrapper">
-        <iframe src="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/Blue%20and%20White%20Simple%20Elegant%20Project%20Presentation%20-%203.12.2026.pptx" loading="lazy"></iframe>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="card-actions">
-        <a class="btn btn-preview" href="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/SLIDE%20PTA%20-%20RAFEEQ.pptx" target="_blank">
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-          Preview Penuh
-        </a>
-        <a class="btn btn-download" href="https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/SLIDE%20PTA%20-%20RAFEEQ.pptx" target="_blank">
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-          Muat Turun
-        </a>
-      </div>
-    <!-- 4. Buku Log -->
-    <div class="glass-card">
-      <div class="card-top">
-        <div class="card-info">
-          <div class="card-icon word">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+        <div class="doc-panel" id="panel-2" hidden data-src="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/LAPORAN_AUTOMATIC_HEADLAMP_format_baharu_V2-%20FINAL.docx">
+          <div class="frame" data-state="loading">
+            <div class="skeleton" aria-hidden="true">
+              <span class="sk sk-head"></span>
+              <span class="sk sk-sub"></span>
+              <span class="sk sk-block"></span>
+              <span class="sk sk-line"></span>
+              <span class="sk sk-line sk-short"></span>
+            </div>
+            <p class="frame-status sr-only" role="status"></p>
           </div>
-          <div class="card-text">
-            <h3>Buku Log</h3>
-            <span class="format-badge word">DOCX</span>
+          <p class="frame-foot">
+            <span><code>LAPORAN_AUTOMATIC_HEADLAMP_format_baharu_V2- FINAL.docx</code></span>
+            <a href="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/LAPORAN_AUTOMATIC_HEADLAMP_format_baharu_V2-%20FINAL.docx" target="_blank" rel="noopener">Buka dalam tab baharu</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="doc" id="dok-3" aria-labelledby="dok-3-title">
+        <div class="doc-head">
+          <p class="doc-no" aria-hidden="true">03</p>
+          <div class="doc-title">
+            <h2 id="dok-3-title">Slaid Pembentangan</h2>
+            <p class="doc-note">Slaid untuk sesi pembentangan.</p>
+          </div>
+          <dl class="doc-meta">
+            <div><dt>Format</dt><dd><span class="tag tag-pptx"><span class="tag-dot" aria-hidden="true"></span>PPTX</span></dd></div>
+            <div><dt>Saiz</dt><dd>19.7 MB</dd></div>
+            <div class="meta-file"><dt>Fail</dt><dd>Blue and White Simple Elegant Project Presentation - 3.12.2026.pptx</dd></div>
+          </dl>
+          <div class="doc-actions">
+            <a class="btn btn-quiet" href="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/Blue%20and%20White%20Simple%20Elegant%20Project%20Presentation%20-%203.12.2026.pptx" target="_blank" rel="noopener" data-preview="panel-3" aria-expanded="false" aria-controls="panel-3"><span class="btn-label">Pratonton</span></a>
+            <a class="btn btn-solid" href="https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/Blue%20and%20White%20Simple%20Elegant%20Project%20Presentation%20-%203.12.2026.pptx" target="_blank" rel="noopener">Muat turun</a>
           </div>
         </div>
-        <div class="card-number">04</div>
-      </div>
 
-      <div class="iframe-wrapper">
-        <iframe src="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/Lampiran%209B%20-%20Buku%20LOG%20PTA%201%20(LENGKAP).docx" loading="lazy"></iframe>
-      </div>
+        <div class="doc-panel" id="panel-3" hidden data-src="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/Blue%20and%20White%20Simple%20Elegant%20Project%20Presentation%20-%203.12.2026.pptx">
+          <div class="frame" data-state="loading">
+            <div class="skeleton" aria-hidden="true">
+              <span class="sk sk-head"></span>
+              <span class="sk sk-sub"></span>
+              <span class="sk sk-block"></span>
+              <span class="sk sk-line"></span>
+              <span class="sk sk-line sk-short"></span>
+            </div>
+            <p class="frame-status sr-only" role="status"></p>
+          </div>
+          <p class="frame-foot">
+            <span><code>Blue and White Simple Elegant Project Presentation - 3.12.2026.pptx</code></span>
+            <a href="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/Blue%20and%20White%20Simple%20Elegant%20Project%20Presentation%20-%203.12.2026.pptx" target="_blank" rel="noopener">Buka dalam tab baharu</a>
+          </p>
+        </div>
+      </article>
 
-      <div class="divider"></div>
+      <article class="doc" id="dok-4" aria-labelledby="dok-4-title">
+        <div class="doc-head">
+          <p class="doc-no" aria-hidden="true">04</p>
+          <div class="doc-title">
+            <h2 id="dok-4-title">Buku Log</h2>
+            <p class="doc-note">Lampiran 9B — rekod buku log projek.</p>
+          </div>
+          <dl class="doc-meta">
+            <div><dt>Format</dt><dd><span class="tag tag-docx"><span class="tag-dot" aria-hidden="true"></span>DOCX</span></dd></div>
+            <div><dt>Saiz</dt><dd>39 KB</dd></div>
+            <div class="meta-file"><dt>Fail</dt><dd>Lampiran 9B - Buku LOG PTA 1 (LENGKAP).docx</dd></div>
+          </dl>
+          <div class="doc-actions">
+            <a class="btn btn-quiet" href="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/Lampiran%209B%20-%20Buku%20LOG%20PTA%201%20(LENGKAP).docx" target="_blank" rel="noopener" data-preview="panel-4" aria-expanded="false" aria-controls="panel-4"><span class="btn-label">Pratonton</span></a>
+            <a class="btn btn-solid" href="https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/Lampiran%209B%20-%20Buku%20LOG%20PTA%201%20(LENGKAP).docx" target="_blank" rel="noopener">Muat turun</a>
+          </div>
+        </div>
 
-      <div class="card-actions">
-        <a class="btn btn-preview" href="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/Lampiran%209B%20-%20Buku%20LOG%20PTA%201%20(LENGKAP).docx" target="_blank">
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-          Preview Penuh
-        </a>
-        <a class="btn btn-download" href="https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/Lampiran%209B%20-%20Buku%20LOG%20PTA%201%20(LENGKAP).docx" target="_blank">
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-          Muat Turun
-        </a>
-      </div>
-    </div>
+        <div class="doc-panel" id="panel-4" hidden data-src="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/Lampiran%209B%20-%20Buku%20LOG%20PTA%201%20(LENGKAP).docx">
+          <div class="frame" data-state="loading">
+            <div class="skeleton" aria-hidden="true">
+              <span class="sk sk-head"></span>
+              <span class="sk sk-sub"></span>
+              <span class="sk sk-block"></span>
+              <span class="sk sk-line"></span>
+              <span class="sk sk-line sk-short"></span>
+            </div>
+            <p class="frame-status sr-only" role="status"></p>
+          </div>
+          <p class="frame-foot">
+            <span><code>Lampiran 9B - Buku LOG PTA 1 (LENGKAP).docx</code></span>
+            <a href="https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/zahiruddin0/HTML-3/raw/refs/heads/main/PTA/Lampiran%209B%20-%20Buku%20LOG%20PTA%201%20(LENGKAP).docx" target="_blank" rel="noopener">Buka dalam tab baharu</a>
+          </p>
+        </div>
+      </article>
+
+    </main>
 
     <footer class="footer">
-      <p>Dibina oleh Zahir &mdash; &copy; 2026</p>
+      <p>Dibina oleh Zahir</p>
+      <p>&copy; 2026</p>
     </footer>
 
   </div>
