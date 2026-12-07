@@ -233,65 +233,23 @@ body {
   color: var(--text-2);
 }
 
-.facts {
+.masthead-top {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px 48px;
-  margin: 34px 0 26px;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.fact dt {
-  margin-bottom: 4px;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-3);
-}
-
-.fact dd {
-  font-size: 13.5px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 28px;
-}
-
-.jump a {
-  display: inline-flex;
   align-items: baseline;
-  gap: 8px;
-  padding: 4px 0;
-  border-bottom: 1px solid transparent;
-  font-size: 13px;
-  color: var(--text-2);
-  text-decoration: none;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: color 0.16s var(--ease), border-color 0.16s var(--ease);
+  justify-content: space-between;
+  gap: 8px 24px;
 }
 
-.jump a:hover {
-  color: var(--text);
-  border-bottom-color: var(--line-strong);
-}
-
-.jump a:active {
-  color: var(--accent);
-}
-
-.jump-no {
-  font-size: 10px;
+.issue {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-  color: var(--accent);
+}
+
+.issue time {
+  color: var(--text-2);
 }
 
 /* === Documents === */
@@ -310,7 +268,7 @@ body {
 
 .doc-head {
   display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) minmax(0, 240px) auto;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
   align-items: start;
   gap: 20px 24px;
   padding: 26px 0;
@@ -334,35 +292,28 @@ body {
 }
 
 .doc-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 10px;
   margin-top: 6px;
   font-size: 13px;
   color: var(--text-2);
 }
 
-.doc-meta {
-  display: grid;
-  grid-template-columns: max-content max-content minmax(0, 1fr);
-  gap: 4px 20px;
-}
-
-.doc-meta dt {
-  margin-bottom: 3px;
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.doc-spec {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 11px;
   color: var(--text-3);
-}
-
-.doc-meta dd {
-  font-size: 12px;
-  color: var(--text-2);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.meta-file dd {
-  overflow-wrap: anywhere;
-  line-height: 1.45;
+.doc-spec .tag {
+  font-size: 11px;
+  letter-spacing: 0.07em;
 }
 
 .tag {
@@ -512,13 +463,6 @@ body {
   color: var(--text-3);
 }
 
-.frame-foot code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11px;
-  color: var(--text-2);
-  overflow-wrap: anywhere;
-}
-
 .frame-foot a {
   color: var(--text-2);
   text-decoration: underline;
@@ -576,13 +520,6 @@ body {
     grid-template-columns: 38px minmax(0, 1fr) auto;
   }
 
-  .doc-meta {
-    grid-column: 2 / -1;
-    grid-template-columns: repeat(2, max-content) minmax(0, 1fr);
-    order: 4;
-    padding-top: 4px;
-  }
-
   .doc-actions {
     order: 3;
   }
@@ -605,11 +542,6 @@ body {
     font-size: 15px;
   }
 
-  .facts {
-    gap: 14px 28px;
-    margin: 28px 0 22px;
-  }
-
   .doc-head {
     grid-template-columns: 30px minmax(0, 1fr);
     gap: 14px 14px;
@@ -618,16 +550,6 @@ body {
 
   .doc-title h2 {
     font-size: 20px;
-  }
-
-  .doc-meta {
-    grid-column: 1 / -1;
-    grid-template-columns: max-content minmax(0, 1fr);
-    row-gap: 10px;
-  }
-
-  .doc-meta .meta-file {
-    grid-column: 1 / -1;
   }
 
   .doc-actions {
@@ -640,10 +562,6 @@ body {
     font-size: 13.5px;
   }
 
-  .doc-meta dd {
-    font-size: 12.5px;
-  }
-
   .frame iframe {
     height: 62vh;
     min-height: 300px;
@@ -652,10 +570,6 @@ body {
   .frame-foot {
     flex-direction: column;
     font-size: 12px;
-  }
-
-  .frame-foot code {
-    font-size: 11.5px;
   }
 
   .footer {
@@ -670,15 +584,6 @@ body {
     width: 44px;
     height: 44px;
   }
-
-  .jump {
-    gap: 0 20px;
-  }
-
-  .jump a {
-    padding: 12px 0;
-    font-size: 13.5px;
-  }
 }
 
 /* Saiz sasaran sentuh + elak "hover melekat" pada skrin sentuh */
@@ -686,11 +591,6 @@ body {
   .theme-toggle:hover {
     color: var(--text-2);
     border-color: var(--line);
-  }
-
-  .jump a:hover {
-    color: var(--text-2);
-    border-bottom-color: transparent;
   }
 
   .btn-quiet:hover {
@@ -758,7 +658,6 @@ body {
   }
 
   .doc,
-  .facts,
   .footer {
     border-color: #bbb;
   }
