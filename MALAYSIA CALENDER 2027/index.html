@@ -1,566 +1,159 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" data-theme="siang">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
-  <meta name="description" content="Kalendar Malaysia 2027 interaktif dengan mod gelap/terang, navigasi bulan, dan zum gambar penuh." />
-  <title>Kalendar Malaysia 2027 • Dark/Light + Zum</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kalendar Malaysia 2027 dalam bentuk kalendar dinding digital. Lihat 12 bulan, zum gambar penuh, dan muat turun imej." />
+  <meta name="theme-color" content="#e9f0f7" />
+  <title>Kalendar Malaysia 2027 | Kalendar dinding digital</title>
+  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/zahiruddin0/HTML-2/refs/heads/main/PROFILE%20ZAHIRUDDIN/ZAHIRUDDIN.jpg">
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/zahiruddin0/HTML-2/refs/heads/main/PROFILE%20ZAHIRUDDIN/ZAHIRUDDIN.jpg">
+
+  <script>
+    // Apply the stored theme before first paint so the page never flashes the wrong palette.
+    (function () {
+      try {
+        var saved = localStorage.getItem('kalendar-tema') || localStorage.getItem('calendar-theme');
+        var theme = saved === 'malam' || saved === 'dark' ? 'malam' : saved === 'siang' || saved === 'light' ? 'siang' : null;
+        if (!theme) {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'malam' : 'siang';
+        }
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'siang';
+      }
+    })();
+  </script>
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
     :root {
-      --bg: #0f0f11;
-      --card: #16161a;
-      --text: #e0e0e5;
-      --text-light: #a0a0b0;
-      --accent: #7c6eff;
-      --accent-dark: #5e50d0;
-      --border: #2a2a35;
-      --nav-bg: #141418e8;
-      --shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-      --transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      --paper: #e9f0f7;
+      --paper-raised: rgba(255, 255, 255, 0.52);
+      --ink: #17212b;
+      --ink-soft: #4f5f70;
+      --rule: rgba(255, 255, 255, 0.55);
+      --accent: #1f6f78;
+      --accent-strong: #16565d;
+      --accent-ink: #f7fbfd;
+      --tint: rgba(31, 111, 120, 0.1);
+      --glass: rgba(255, 255, 255, 0.42);
+      --glass-strong: rgba(255, 255, 255, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.58);
+      --glass-line: rgba(23, 33, 43, 0.1);
+      --glass-shadow: 0 12px 40px rgba(57, 78, 105, 0.14);
+      --glass-blur: 18px;
+      --viewer: rgba(17, 24, 32, 0.72);
+      --viewer-ink: #f4efe4;
+      --viewer-soft: #d5dde4;
+      --viewer-rule: rgba(255, 255, 255, 0.2);
+      --viewer-control: rgba(255, 255, 255, 0.34);
+      --page-pad: clamp(20px, 4vw, 32px);
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      color-scheme: light;
     }
 
-    [data-theme="light"] {
-      --bg: #f4f4f9;
-      --card: #ffffff;
-      --text: #1c1c1f;
-      --text-light: #6e6e73;
-      --accent: #5e5ce6;
-      --accent-dark: #4a47c0;
-      --border: #d9d9e3;
-      --nav-bg: #fffffff2;
-      --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    html[data-theme="malam"] {
+      --paper: #0f1822;
+      --paper-raised: rgba(28, 40, 54, 0.58);
+      --ink: #eef4f8;
+      --ink-soft: #b9c7d3;
+      --rule: rgba(255, 255, 255, 0.14);
+      --accent: #8fd3d8;
+      --accent-strong: #b4e7ea;
+      --accent-ink: #102126;
+      --tint: rgba(143, 211, 216, 0.1);
+      --glass: rgba(24, 36, 50, 0.46);
+      --glass-strong: rgba(30, 44, 60, 0.66);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-line: rgba(255, 255, 255, 0.08);
+      --glass-shadow: 0 16px 44px rgba(0, 0, 0, 0.28);
+      --viewer: rgba(8, 14, 20, 0.74);
+      --viewer-ink: #f4efe4;
+      --viewer-soft: #cfd9e1;
+      --viewer-rule: rgba(255, 255, 255, 0.16);
+      --viewer-control: rgba(255, 255, 255, 0.24);
+      color-scheme: dark;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: auto;
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      margin: 0;
       min-height: 100vh;
-      transition: background 0.35s ease, color 0.3s ease;
+      background:
+        radial-gradient(ellipse 700px 420px at 8% 8%, rgba(143, 211, 216, 0.35), transparent 70%),
+        radial-gradient(ellipse 560px 360px at 88% 18%, rgba(255, 210, 170, 0.28), transparent 72%),
+        radial-gradient(ellipse 520px 420px at 50% 92%, rgba(120, 170, 220, 0.18), transparent 72%),
+        linear-gradient(180deg, #eef5fa 0%, var(--paper) 100%);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    header {
-      text-align: center;
-      padding: 36px 20px 28px;
-      position: relative;
+    html[data-theme="malam"] body {
+      background:
+        radial-gradient(ellipse 700px 420px at 10% 10%, rgba(72, 140, 150, 0.22), transparent 70%),
+        radial-gradient(ellipse 560px 360px at 86% 16%, rgba(210, 140, 110, 0.12), transparent 72%),
+        radial-gradient(ellipse 520px 420px at 50% 92%, rgba(70, 110, 170, 0.16), transparent 72%),
+        linear-gradient(180deg, #121d29 0%, var(--paper) 100%);
     }
 
-    h1 {
-      font-size: 2.6rem;
-      font-weight: 700;
-      background: linear-gradient(130deg, var(--accent) 0%, #b084ff 100%);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-      letter-spacing: -0.3px;
-    }
-
-    .title-emoji {
-      background: none;
-      -webkit-background-clip: initial;
-      background-clip: initial;
-      color: initial;
-      -webkit-text-fill-color: initial;
-    }
-
-    .theme-toggle {
-      position: absolute;
-      top: 28px;
-      right: 28px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      width: 50px;
-      height: 50px;
-      border-radius: 60px;
-      font-size: 1.6rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow);
-      transition: 0.2s;
-      z-index: 100;
-      backdrop-filter: blur(4px);
-    }
-
-    .theme-toggle:hover {
-      transform: scale(1.05);
-      background: var(--accent);
-      color: white;
-      border-color: var(--accent);
-    }
-
-    .nav-container {
-      background: var(--nav-bg);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 99;
-      padding: 12px 0;
-      transition: background 0.2s;
-    }
-
-    .month-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px 14px;
-      max-width: 1300px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .month-btn {
-      background: var(--card);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      padding: 8px 18px;
-      border-radius: 60px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: var(--transition);
-      font-family: inherit;
-      position: relative;
-    }
-
-    .month-btn.active {
-      background: var(--accent);
-      color: white;
-      border-color: var(--accent);
-      box-shadow: 0 4px 14px rgba(108, 92, 231, 0.4);
-    }
-
-    .month-btn:hover {
-      background: var(--accent);
-      color: white;
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 5px 12px rgba(108, 92, 231, 0.3);
-    }
-
-    .container {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 48px 24px 90px;
-    }
-
-    .year-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 36px 30px;
-    }
-
-    .month-card {
-      background: var(--card);
-      border-radius: 28px;
+    body.has-viewer {
       overflow: hidden;
-      border: 1px solid var(--border);
-      transition: transform 0.3s, box-shadow 0.3s;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      position: relative;
     }
 
-    .month-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 28px;
-      background: linear-gradient(135deg, rgba(108, 92, 231, 0.15) 0%, transparent 50%);
-      opacity: 0;
-      transition: opacity 0.3s;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .month-card:hover::before {
-      opacity: 1;
-    }
-
-    .month-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 25px 40px rgba(0, 0, 0, 0.3);
-    }
-
-    .month-card.highlight {
-      box-shadow: 0 0 0 3px var(--accent), 0 15px 30px rgba(0,0,0,0.3);
-    }
-
-    .month-title {
-      padding: 20px 16px;
-      text-align: center;
-      font-size: 1.45rem;
-      font-weight: 700;
-      background: linear-gradient(120deg, rgba(108, 92, 231, 0.08), rgba(108, 92, 231, 0.02));
-      border-bottom: 1px solid var(--border);
-      color: var(--accent);
-      letter-spacing: -0.2px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .month-image-wrap {
-      position: relative;
-      width: 100%;
-      background: #f9f9fc;
-      min-height: 200px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .month-image {
-      width: 100%;
-      height: auto;
+    img {
       display: block;
-      transition: filter 0.2s, opacity 0.4s ease;
-      position: relative;
-      z-index: 2;
-      opacity: 0;
+      max-width: 100%;
     }
 
-    .month-image.loaded {
-      opacity: 1;
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
     }
 
-    .month-image-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--card);
-      color: var(--text-light);
-      font-size: 0.85rem;
-      font-weight: 500;
-      gap: 8px;
-      z-index: 3;
+    a {
+      color: inherit;
     }
 
-    .spinner {
-      width: 20px;
-      height: 20px;
-      border: 2.5px solid var(--border);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .month-image-placeholder.hidden {
-      display: none;
-    }
-
-    /* MODAL LIGHTBOX */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.94);
-      z-index: 9999;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(6px);
-    }
-
-    .modal.active {
-      display: flex;
-    }
-
-    .modal-container {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .modal-img-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-    }
-
-    #modalImage {
-      max-width: 92vw;
-      max-height: 88vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 24px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
-      transition: transform 0.2s ease-out, opacity 0.25s ease;
-      cursor: default;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    #modalImage.zoomed {
-      cursor: grab;
-    }
-
-    #modalImage.zoomed:active {
-      cursor: grabbing;
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 28px;
-      right: 32px;
-      font-size: 3rem;
-      font-weight: 300;
-      color: white;
-      background: rgba(20, 20, 28, 0.7);
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    a[href],
+    button:not(:disabled),
+    [role="button"] {
       cursor: pointer;
-      transition: 0.2s;
-      z-index: 10010;
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.2);
-      font-family: monospace;
     }
 
-    .close-btn:hover {
-      background: #ff3b30;
-      transform: rotate(90deg);
+    button:disabled {
+      cursor: not-allowed;
     }
 
-    .modal-nav-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 2rem;
-      color: white;
-      background: rgba(20, 20, 28, 0.6);
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: 0.2s;
-      z-index: 10010;
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.15);
-      font-family: monospace;
-      user-select: none;
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
     }
 
-    .modal-nav-btn:hover {
-      background: rgba(108, 92, 231, 0.8);
-    }
-
-    .modal-nav-btn.disabled {
-      opacity: 0.2;
-      pointer-events: none;
-    }
-
-    .modal-nav-btn.prev { left: 16px; }
-    .modal-nav-btn.next { right: 16px; }
-
-    .modal-top-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 80px;
-      z-index: 10010;
-      pointer-events: none;
-    }
-
-    .modal-month-label {
-      color: white;
-      font-size: 0.9rem;
-      font-weight: 600;
-      background: rgba(0,0,0,0.5);
-      padding: 6px 18px;
-      border-radius: 60px;
-      backdrop-filter: blur(10px);
-      white-space: nowrap;
-      pointer-events: auto;
-    }
-
-    .share-btn {
-      position: absolute;
-      top: 28px;
-      right: 100px;
-      font-size: 1.4rem;
-      color: white;
-      background: rgba(20, 20, 28, 0.7);
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: 0.2s;
-      z-index: 10010;
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.2);
-      font-family: monospace;
-    }
-
-    .share-btn:hover {
+    ::selection {
       background: var(--accent);
+      color: var(--accent-ink);
     }
 
-    .zoom-hint {
-      position: absolute;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(0,0,0,0.6);
-      color: white;
-      padding: 8px 20px;
-      border-radius: 60px;
-      font-size: 0.8rem;
-      backdrop-filter: blur(10px);
-      pointer-events: none;
-      z-index: 10010;
-      white-space: nowrap;
-      font-weight: 500;
-    }
-
-    .modal-loader {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      color: white;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.85rem;
-      z-index: 10005;
-    }
-
-    .modal-loader.hidden {
-      display: none;
-    }
-
-    .modal-spinner {
-      width: 32px;
-      height: 32px;
-      border: 3px solid rgba(255,255,255,0.2);
-      border-top-color: #b084ff;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
-
-    /* LONG PRESS TOAST */
-    .longpress-toast {
-      position: absolute;
-      bottom: 70px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(0,0,0,0.85);
-      color: white;
-      padding: 10px 24px;
-      border-radius: 60px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      backdrop-filter: blur(12px);
-      z-index: 10011;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    .longpress-toast.show {
-      opacity: 1;
-    }
-
-    /* SCROLL TO TOP BUTTON */
-    .scroll-top-btn {
-      position: fixed;
-      bottom: 28px;
-      right: 28px;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: white;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 20px rgba(108, 92, 231, 0.5);
-      z-index: 98;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.3s, transform 0.3s;
-      pointer-events: none;
-    }
-
-    .scroll-top-btn.visible {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .scroll-top-btn:hover {
-      transform: translateY(-3px) scale(1.05);
-      box-shadow: 0 8px 25px rgba(108, 92, 231, 0.6);
-    }
-
-    /* FOOTER */
-    footer {
-      text-align: center;
-      padding: 40px 20px;
-      border-top: 1px solid var(--border);
-      color: var(--text-light);
-      font-size: 0.85rem;
-    }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* screen reader only */
     .sr-only {
       position: absolute;
       width: 1px;
@@ -568,765 +161,2017 @@
       padding: 0;
       margin: -1px;
       overflow: hidden;
-      clip: rect(0,0,0,0);
+      clip: rect(0, 0, 0, 0);
       white-space: nowrap;
       border: 0;
     }
 
-    @media (max-width: 1100px) {
-      .year-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 200;
+      padding: 12px 18px;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 2px;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .page {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 0 var(--page-pad) 72px;
+    }
+
+    .masthead {
+      padding: clamp(20px, 3vw, 32px);
+      padding-bottom: clamp(28px, 4vw, 44px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      margin-bottom: clamp(28px, 4vw, 44px);
+      background: linear-gradient(180deg, var(--glass-strong), var(--glass));
+      box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,0.5);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+      backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: clamp(24px, 4vw, 44px);
+    }
+
+    .kicker {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      margin-left: auto;
+      padding: 0 16px;
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.28);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255,255,255,0.45);
+      border-color: rgba(255,255,255,0.8);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle:active {
+      transform: translateY(1px);
+    }
+
+    .theme-toggle svg {
+      width: 17px;
+      height: 17px;
+      flex: none;
+    }
+
+    .icon-sun {
+      display: none;
+    }
+
+    html[data-theme="malam"] .icon-sun {
+      display: block;
+    }
+
+    html[data-theme="malam"] .icon-moon {
+      display: none;
+    }
+
+    h1 {
+      margin: 0 0 22px;
+      max-width: 15ch;
+      font-family: var(--serif);
+      font-size: clamp(2.7rem, 7.2vw, 5.6rem);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    h1 .year {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .lede {
+      max-width: 56ch;
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: clamp(1rem, 1.4vw, 1.12rem);
+      line-height: 1.6;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 64px);
+      align-items: start;
+    }
+
+    .month-index {
+      position: sticky;
+      top: 28px;
+      align-self: start;
+      padding: 18px 16px;
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      background: linear-gradient(180deg, var(--glass-strong), var(--glass));
+      box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,0.45);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+      backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+    }
+
+    .index-label {
+      margin: 0 0 10px;
+      color: var(--ink-soft);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .index-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .index-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 10px 8px 12px;
+      border: 1px solid transparent;
+      border-left: 2px solid transparent;
+      border-radius: 10px;
+      color: var(--ink);
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .index-link:hover {
+      background: rgba(255,255,255,0.28);
+      border-color: var(--glass-border);
+      border-left-color: var(--accent);
+    }
+
+    .index-link.is-active {
+      background: rgba(31, 111, 120, 0.1);
+      border-color: rgba(31, 111, 120, 0.18);
+      border-left-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .index-num {
+      min-width: 1.7em;
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    .index-link.is-active .index-num {
+      color: var(--accent);
+    }
+
+    .plates:focus {
+      outline: none;
+    }
+
+    .plates {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(32px, 4vw, 56px) clamp(24px, 3vw, 40px);
+      align-items: start;
+      min-width: 0;
+    }
+
+    .plate {
+      min-width: 0;
+      margin: 0;
+      padding: 14px;
+      scroll-margin-top: 28px;
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      background: linear-gradient(180deg, var(--glass-strong), var(--glass));
+      box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,0.45);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+      backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+    }
+
+
+
+    .plate-caption {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 0 2px 12px;
+      border-bottom: 1px solid var(--glass-line);
+      margin-bottom: 14px;
+    }
+
+    .plate-number {
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.05em;
+    }
+
+    .plate-caption h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    .plate-year {
+      color: var(--ink-soft);
+      font-size: 0.82em;
+      font-weight: 400;
+    }
+
+    .plate-open {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: none;
+      color: inherit;
+      text-align: left;
+      text-decoration: none;
+    }
+
+    .plate-media {
+      position: relative;
+      display: block;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      background:
+        linear-gradient(110deg, rgba(255,255,255,0.10) 20%, rgba(255,255,255,0.32) 40%, rgba(255,255,255,0.10) 60%),
+        rgba(255,255,255,0.18);
+      background-size: 200% 100%, auto;
+      animation: shimmer 1.8s linear infinite;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .plate:not(.is-loading) .plate-media {
+      animation: none;
+    }
+
+    .plate-media img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+
+    .plate-open:hover .plate-media {
+      border-color: var(--ink);
+    }
+
+    .plate-open:active .plate-media {
+      transform: translateY(1px);
+    }
+
+    .plate-open:focus-visible .plate-media {
+      border-color: var(--accent);
+    }
+
+    .plate.is-loading .plate-media img,
+    .plate.is-error .plate-media img {
+      opacity: 0;
+    }
+
+    .plate-status {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(110deg, rgba(255,255,255,0.25) 20%, rgba(255,255,255,0.55) 40%, rgba(255,255,255,0.25) 60%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s linear infinite;
+      color: var(--ink-soft);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    @keyframes shimmer {
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
+    }
+
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse 700px 420px at 10% 10%, rgba(143, 211, 216, 0.35), transparent 70%),
+        linear-gradient(180deg, #eef5fa 0%, #e9f0f7 100%);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    html[data-theme="malam"] .page-loader {
+      background:
+        radial-gradient(ellipse 700px 420px at 10% 10%, rgba(72, 140, 150, 0.22), transparent 70%),
+        linear-gradient(180deg, #121d29 0%, #0f1822 100%);
+    }
+
+    .page-loader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .page-loader__card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 28px 32px;
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      background: linear-gradient(180deg, var(--glass-strong), var(--glass));
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      text-align: center;
+    }
+
+    .page-loader__mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1px solid var(--glass-border);
+    }
+
+    .page-loader__title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+
+    .page-loader__sub {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.84rem;
+    }
+
+    .page-loader__bar {
+      width: 160px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(23,33,43,0.1);
+      overflow: hidden;
+    }
+
+    .page-loader__bar span {
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      animation: loader-slide 1s ease-in-out infinite;
+    }
+
+    @keyframes loader-slide {
+      from { transform: translateX(-120%); }
+      to { transform: translateX(320%); }
+    }
+
+    .plate-action {
+      display: inline-block;
+      margin-top: 12px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--ink-soft);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .plate-open:hover .plate-action {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .empty-state {
+      max-width: 60ch;
+      padding: 32px;
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      background: linear-gradient(180deg, var(--glass-strong), var(--glass));
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      backdrop-filter: blur(var(--glass-blur));
+    }
+
+    .empty-state h2 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 600;
+    }
+
+    .empty-state p {
+      margin: 0 0 20px;
+      color: var(--ink-soft);
+    }
+
+    .empty-state button {
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.25);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .empty-state button:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+      margin-top: clamp(48px, 7vw, 80px);
+      padding: 18px 20px;
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      background: linear-gradient(180deg, var(--glass-strong), var(--glass));
+      box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,0.4);
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      backdrop-filter: blur(var(--glass-blur));
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    .viewer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: var(--viewer);
+      color: var(--viewer-ink);
+    }
+
+    .viewer::backdrop {
+      background: rgba(10, 16, 22, 0.55);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .viewer-shell {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto auto;
+      height: 100%;
+      min-height: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .viewer[open] {
+        animation: viewer-in 0.25s ease-out;
+      }
+
+      @keyframes viewer-in {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
       }
     }
 
-    @media (max-width: 680px) {
-      .month-nav { gap: 8px; }
-      .month-btn { padding: 6px 14px; font-size: 0.8rem; }
-      .year-grid { grid-template-columns: 1fr; gap: 24px; }
-      h1 { font-size: 2rem; }
-      .theme-toggle { width: 44px; height: 44px; top: 20px; right: 20px; font-size: 1.3rem; }
-      .close-btn { width: 44px; height: 44px; font-size: 2rem; top: 16px; right: 18px; }
-      .share-btn { width: 40px; height: 40px; top: 18px; right: 70px; font-size: 1.2rem; }
-      .modal-nav-btn { width: 40px; height: 40px; font-size: 1.5rem; }
-      .modal-nav-btn.prev { left: 8px; }
-      .modal-nav-btn.next { right: 8px; }
-      .modal-month-label { font-size: 0.8rem; padding: 4px 14px; }
-      .modal-top-bar { padding: 16px 60px; }
-      .zoom-hint { font-size: 0.7rem; bottom: 12px; white-space: nowrap; }
-      .scroll-top-btn { width: 44px; height: 44px; bottom: 20px; right: 20px; font-size: 1.3rem; }
+    .viewer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px clamp(16px, 3vw, 28px);
+      border-bottom: 1px solid var(--viewer-rule);
+      background: rgba(255,255,255,0.06);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .viewer-month {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .viewer button {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--viewer-control);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      color: var(--viewer-ink);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .viewer button:hover:not(:disabled) {
+      background: rgba(255,255,255,0.16);
+      border-color: rgba(255,255,255,0.7);
+    }
+
+    .viewer button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .viewer button:disabled {
+      opacity: 0.42;
+    }
+
+    .viewer button:focus-visible {
+      outline: 3px solid #f0a08c;
+      outline-offset: 3px;
+    }
+
+    .viewer-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      padding: clamp(8px, 2vw, 20px);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .viewer-stage img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      min-width: 0;
+      min-height: 0;
+      object-fit: contain;
+      opacity: 0;
+      transform-origin: center center;
+      user-select: none;
+      -webkit-user-drag: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .viewer-stage img.is-ready {
+      opacity: 1;
+    }
+
+    .viewer-stage.is-zoomed img {
+      cursor: grab;
+    }
+
+    .viewer-stage.is-dragging img {
+      cursor: grabbing;
+    }
+
+    .viewer-status {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      color: var(--viewer-soft);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .viewer-status p {
+      margin: 0;
+    }
+
+    .viewer-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding: 12px clamp(16px, 3vw, 28px);
+      border-top: 1px solid var(--viewer-rule);
+    }
+
+    .viewer-nav,
+    .viewer-zoom,
+    .viewer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .viewer-nav button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .viewer-zoom button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .viewer-nav svg,
+    .viewer-zoom svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+    }
+
+    .viewer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 18px;
+      padding: 0 clamp(16px, 3vw, 28px) 14px;
+      color: var(--viewer-soft);
+      font-size: 0.78rem;
+    }
+
+    .viewer-position {
+      margin: 0;
+      color: var(--viewer-ink);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .viewer-hint {
+      max-width: 72ch;
+      margin: 0;
+    }
+
+    .viewer-feedback {
+      min-height: 1.3em;
+      margin: 0;
+      color: var(--viewer-ink);
+      font-weight: 600;
+    }
+
+    @media (max-width: 899px) {
+      .layout {
+        grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 759px) {
+      .layout {
+        display: block;
+      }
+
+      .month-index {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        margin: 0 calc(var(--page-pad) * -1) 12px;
+        padding: 8px var(--page-pad) 6px;
+        border-top: 0;
+        border-bottom: 1px solid var(--rule);
+        background: var(--paper);
+      }
+
+      .index-label {
+        display: none;
+      }
+
+      .index-list {
+        flex-direction: row;
+        gap: 2px;
+        padding: 2px 2px 4px;
+        overflow-x: auto;
+        scrollbar-width: thin;
+      }
+
+      .index-link {
+        flex: none;
+        min-height: 44px;
+        padding: 8px 12px;
+        border-left: 0;
+        border-bottom: 2px solid transparent;
+        white-space: nowrap;
+      }
+
+      .index-link:hover {
+        border-left-color: transparent;
+        border-bottom-color: var(--rule);
+      }
+
+      .index-link.is-active {
+        border-left-color: transparent;
+        border-bottom-color: var(--accent);
+      }
+
+      .plate {
+        scroll-margin-top: 84px;
+      }
+
+      .footer {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .plates {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+      }
+
+      .plate-caption h2 {
+        font-size: 1.5rem;
+      }
+
+      .viewer-tools {
+        justify-content: center;
+      }
+
+      .viewer-nav,
+      .viewer-zoom,
+      .viewer-actions {
+        justify-content: center;
+      }
+
+      .viewer-meta {
+        display: block;
+        text-align: center;
+      }
+
+      .viewer-hint {
+        margin-bottom: 4px;
+      }
+    }
+
+    @media (max-height: 560px) {
+      .viewer-bar {
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+
+      .viewer-tools {
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+
+      .viewer-meta {
+        padding-bottom: 8px;
+      }
+
+      .viewer-hint {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-bottom: 48px;
+      }
+
+      .masthead {
+        padding: 18px 16px 24px;
+        border-radius: 16px;
+      }
+
+      .masthead h1 {
+        font-size: clamp(2rem, 10vw, 3rem);
+      }
+
+      .lead {
+        font-size: 0.96rem;
+      }
+
+      .plate {
+        padding: 10px;
+        border-radius: 14px;
+      }
+
+      .plate-caption {
+        gap: 10px;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+      }
+
+      .page-loader__card {
+        margin: 0 16px;
+        padding: 24px 20px;
+      }
+
+      .page-loader__title {
+        font-size: 1.05rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .kicker {
+        font-size: 0.68rem;
+      }
+
+      .theme-toggle {
+        width: 100%;
+        justify-content: center;
+        margin-left: 0;
+      }
+
+      .index-link {
+        padding: 8px 10px;
+        font-size: 0.86rem;
+      }
+
+      .page-loader__bar {
+        width: 130px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      html {
+        scroll-behavior: auto !important;
+      }
     }
   </style>
+
+  <noscript>
+    <style>
+      .theme-toggle { display: none !important; }
+      .page-loader { display: none !important; }
+      .plate-status { display: none !important; }
+    </style>
+  </noscript>
 </head>
-<body data-theme="dark">
 
-  <button class="theme-toggle" id="themeBtn" aria-label="Tukar tema gelap/terang">☀️</button>
-
-  <header>
-    <h1><span class="title-emoji">🗓️</span> Kalendar Malaysia 2027</h1>
-  </header>
-
-  <div class="nav-container">
-    <div class="month-nav" id="monthNav" role="navigation" aria-label="Navigasi bulan">
-      <button class="month-btn" data-month="jan" aria-label="January 2027">Jan</button>
-      <button class="month-btn" data-month="feb" aria-label="February 2027">Feb</button>
-      <button class="month-btn" data-month="mac" aria-label="March 2027">Mac</button>
-      <button class="month-btn" data-month="apr" aria-label="April 2027">Apr</button>
-      <button class="month-btn" data-month="mei" aria-label="May 2027">Mei</button>
-      <button class="month-btn" data-month="jun" aria-label="June 2027">Jun</button>
-      <button class="month-btn" data-month="jul" aria-label="July 2027">Jul</button>
-      <button class="month-btn" data-month="ogo" aria-label="August 2027">Ogo</button>
-      <button class="month-btn" data-month="sep" aria-label="September 2027">Sep</button>
-      <button class="month-btn" data-month="okt" aria-label="October 2027">Okt</button>
-      <button class="month-btn" data-month="nov" aria-label="November 2027">Nov</button>
-      <button class="month-btn" data-month="dis" aria-label="December 2027">Dis</button>
+<body>
+  <div class="page-loader" id="pageLoader" aria-label="Memuatkan halaman" role="status">
+    <div class="page-loader__card">
+      <img class="page-loader__mark" src="https://raw.githubusercontent.com/zahiruddin0/HTML-2/refs/heads/main/PROFILE%20ZAHIRUDDIN/ZAHIRUDDIN.jpg" alt="" width="56" height="56" decoding="async">
+      <p class="page-loader__title">Kalendar 2027</p>
+      <p class="page-loader__sub">Menyediakan paparan...</p>
+      <div class="page-loader__bar" aria-hidden="true"><span></span></div>
     </div>
   </div>
+  <a class="skip-link" href="#utama">Lompat ke kalendar</a>
 
-  <div class="container">
-    <div class="year-grid" id="calendarGrid" role="main" aria-label="Kalendar Malaysia 2027">
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-meta">
+        <p class="kicker">Kalendar dinding digital · Malaysia</p>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Tukar ke tema malam">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20.5 14.2A8.2 8.2 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <span id="themeLabel">Tema malam</span>
+        </button>
+      </div>
+      <h1>Kalendar Malaysia <span class="year">2027</span></h1>
+      <p class="lede">Dua belas bulan, satu gambar sebulan. Pilih bulan pada senarai, atau buka gambar penuh untuk zum dan muat turun.</p>
+    </header>
+
+    <div class="layout">
+      <nav class="month-index" aria-label="Senarai bulan 2027">
+        <p class="index-label">Bulan</p>
+        <ol class="index-list">
+          <li><a class="index-link" href="#jan" data-target="jan" aria-current="location"><span class="index-num">01</span><span>Januari</span></a></li>
+          <li><a class="index-link" href="#feb" data-target="feb"><span class="index-num">02</span><span>Februari</span></a></li>
+          <li><a class="index-link" href="#mac" data-target="mac"><span class="index-num">03</span><span>Mac</span></a></li>
+          <li><a class="index-link" href="#apr" data-target="apr"><span class="index-num">04</span><span>April</span></a></li>
+          <li><a class="index-link" href="#mei" data-target="mei"><span class="index-num">05</span><span>Mei</span></a></li>
+          <li><a class="index-link" href="#jun" data-target="jun"><span class="index-num">06</span><span>Jun</span></a></li>
+          <li><a class="index-link" href="#jul" data-target="jul"><span class="index-num">07</span><span>Julai</span></a></li>
+          <li><a class="index-link" href="#ogo" data-target="ogo"><span class="index-num">08</span><span>Ogos</span></a></li>
+          <li><a class="index-link" href="#sep" data-target="sep"><span class="index-num">09</span><span>September</span></a></li>
+          <li><a class="index-link" href="#okt" data-target="okt"><span class="index-num">10</span><span>Oktober</span></a></li>
+          <li><a class="index-link" href="#nov" data-target="nov"><span class="index-num">11</span><span>November</span></a></li>
+          <li><a class="index-link" href="#dis" data-target="dis"><span class="index-num">12</span><span>Disember</span></a></li>
+        </ol>
+      </nav>
+
+      <main class="plates" id="utama" tabindex="-1">
+        <figure class="plate" id="jan" data-name="Januari 2027" data-slug="januari">
+          <figcaption class="plate-caption">
+            <span class="plate-number" aria-hidden="true">01</span>
+            <h2>Januari <span class="plate-year">2027</span></h2>
+          </figcaption>
+          <a class="plate-open" href="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/January-2027-Calendar.jpg" target="_blank" rel="noopener" aria-label="Buka gambar kalendar Januari 2027">
+            <span class="plate-media">
+              <img src="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/January-2027-Calendar.jpg" alt="" width="1920" height="1920" loading="eager" fetchpriority="high" decoding="async" />
+              <span class="plate-status" hidden>Memuatkan gambar</span>
+            </span>
+            <span class="plate-action" aria-hidden="true">Buka gambar</span>
+          </a>
+        </figure>
+
+        <figure class="plate" id="feb" data-name="Februari 2027" data-slug="februari">
+          <figcaption class="plate-caption">
+            <span class="plate-number" aria-hidden="true">02</span>
+            <h2>Februari <span class="plate-year">2027</span></h2>
+          </figcaption>
+          <a class="plate-open" href="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/February-2027-Calendar.jpg" target="_blank" rel="noopener" aria-label="Buka gambar kalendar Februari 2027">
+            <span class="plate-media">
+              <img src="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/February-2027-Calendar.jpg" alt="" width="1920" height="1920" loading="lazy" decoding="async" />
+              <span class="plate-status" hidden>Memuatkan gambar</span>
+            </span>
+            <span class="plate-action" aria-hidden="true">Buka gambar</span>
+          </a>
+        </figure>
+
+        <figure class="plate" id="mac" data-name="Mac 2027" data-slug="mac">
+          <figcaption class="plate-caption">
+            <span class="plate-number" aria-hidden="true">03</span>
+            <h2>Mac <span class="plate-year">2027</span></h2>
+          </figcaption>
+          <a class="plate-open" href="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/March-2027-Calendar.jpg" target="_blank" rel="noopener" aria-label="Buka gambar kalendar Mac 2027">
+            <span class="plate-media">
+              <img src="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/March-2027-Calendar.jpg" alt="" width="1920" height="1920" loading="lazy" decoding="async" />
+              <span class="plate-status" hidden>Memuatkan gambar</span>
+            </span>
+            <span class="plate-action" aria-hidden="true">Buka gambar</span>
+          </a>
+        </figure>
+
+        <figure class="plate" id="apr" data-name="April 2027" data-slug="april">
+          <figcaption class="plate-caption">
+            <span class="plate-number" aria-hidden="true">04</span>
+            <h2>April <span class="plate-year">2027</span></h2>
+          </figcaption>
+          <a class="plate-open" href="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/April-2027-Calendar.jpg" target="_blank" rel="noopener" aria-label="Buka gambar kalendar April 2027">
+            <span class="plate-media">
+              <img src="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/April-2027-Calendar.jpg" alt="" width="1920" height="1920" loading="lazy" decoding="async" />
+              <span class="plate-status" hidden>Memuatkan gambar</span>
+            </span>
+            <span class="plate-action" aria-hidden="true">Buka gambar</span>
+          </a>
+        </figure>
+
+        <figure class="plate" id="mei" data-name="Mei 2027" data-slug="mei">
+          <figcaption class="plate-caption">
+            <span class="plate-number" aria-hidden="true">05</span>
+            <h2>Mei <span class="plate-year">2027</span></h2>
+          </figcaption>
+          <a class="plate-open" href="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/May-2027-Calendar.jpg" target="_blank" rel="noopener" aria-label="Buka gambar kalendar Mei 2027">
+            <span class="plate-media">
+              <img src="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/May-2027-Calendar.jpg" alt="" width="1920" height="1920" loading="lazy" decoding="async" />
+              <span class="plate-status" hidden>Memuatkan gambar</span>
+            </span>
+            <span class="plate-action" aria-hidden="true">Buka gambar</span>
+          </a>
+        </figure>
+
+        <figure class="plate" id="jun" data-name="Jun 2027" data-slug="jun">
+          <figcaption class="plate-caption">
+            <span class="plate-number" aria-hidden="true">06</span>
+            <h2>Jun <span class="plate-year">2027</span></h2>
+          </figcaption>
+          <a class="plate-open" href="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/June-2027-Calendar.jpg" target="_blank" rel="noopener" aria-label="Buka gambar kalendar Jun 2027">
+            <span class="plate-media">
+              <img src="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/June-2027-Calendar.jpg" alt="" width="1920" height="1920" loading="lazy" decoding="async" />
+              <span class="plate-status" hidden>Memuatkan gambar</span>
+            </span>
+            <span class="plate-action" aria-hidden="true">Buka gambar</span>
+          </a>
+        </figure>
+
+        <figure class="plate" id="jul" data-name="Julai 2027" data-slug="julai">
+          <figcaption class="plate-caption">
+            <span class="plate-number" aria-hidden="true">07</span>
+            <h2>Julai <span class="plate-year">2027</span></h2>
+          </figcaption>
+          <a class="plate-open" href="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/July-2027-Calendar.jpg" target="_blank" rel="noopener" aria-label="Buka gambar kalendar Julai 2027">
+            <span class="plate-media">
+              <img src="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/July-2027-Calendar.jpg" alt="" width="1920" height="1920" loading="lazy" decoding="async" />
+              <span class="plate-status" hidden>Memuatkan gambar</span>
+            </span>
+            <span class="plate-action" aria-hidden="true">Buka gambar</span>
+          </a>
+        </figure>
+
+        <figure class="plate" id="ogo" data-name="Ogos 2027" data-slug="ogos">
+          <figcaption class="plate-caption">
+            <span class="plate-number" aria-hidden="true">08</span>
+            <h2>Ogos <span class="plate-year">2027</span></h2>
+          </figcaption>
+          <a class="plate-open" href="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/August-2027-Calendar.jpg" target="_blank" rel="noopener" aria-label="Buka gambar kalendar Ogos 2027">
+            <span class="plate-media">
+              <img src="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/August-2027-Calendar.jpg" alt="" width="1920" height="1920" loading="lazy" decoding="async" />
+              <span class="plate-status" hidden>Memuatkan gambar</span>
+            </span>
+            <span class="plate-action" aria-hidden="true">Buka gambar</span>
+          </a>
+        </figure>
+
+        <figure class="plate" id="sep" data-name="September 2027" data-slug="september">
+          <figcaption class="plate-caption">
+            <span class="plate-number" aria-hidden="true">09</span>
+            <h2>September <span class="plate-year">2027</span></h2>
+          </figcaption>
+          <a class="plate-open" href="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/September-2027-Calendar.jpg" target="_blank" rel="noopener" aria-label="Buka gambar kalendar September 2027">
+            <span class="plate-media">
+              <img src="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/September-2027-Calendar.jpg" alt="" width="1920" height="1920" loading="lazy" decoding="async" />
+              <span class="plate-status" hidden>Memuatkan gambar</span>
+            </span>
+            <span class="plate-action" aria-hidden="true">Buka gambar</span>
+          </a>
+        </figure>
+
+        <figure class="plate" id="okt" data-name="Oktober 2027" data-slug="oktober">
+          <figcaption class="plate-caption">
+            <span class="plate-number" aria-hidden="true">10</span>
+            <h2>Oktober <span class="plate-year">2027</span></h2>
+          </figcaption>
+          <a class="plate-open" href="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/October-2027-Calendar.jpg" target="_blank" rel="noopener" aria-label="Buka gambar kalendar Oktober 2027">
+            <span class="plate-media">
+              <img src="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/October-2027-Calendar.jpg" alt="" width="1920" height="1920" loading="lazy" decoding="async" />
+              <span class="plate-status" hidden>Memuatkan gambar</span>
+            </span>
+            <span class="plate-action" aria-hidden="true">Buka gambar</span>
+          </a>
+        </figure>
+
+        <figure class="plate" id="nov" data-name="November 2027" data-slug="november">
+          <figcaption class="plate-caption">
+            <span class="plate-number" aria-hidden="true">11</span>
+            <h2>November <span class="plate-year">2027</span></h2>
+          </figcaption>
+          <a class="plate-open" href="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/November-2027-Calendar.jpg" target="_blank" rel="noopener" aria-label="Buka gambar kalendar November 2027">
+            <span class="plate-media">
+              <img src="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/November-2027-Calendar.jpg" alt="" width="1920" height="1920" loading="lazy" decoding="async" />
+              <span class="plate-status" hidden>Memuatkan gambar</span>
+            </span>
+            <span class="plate-action" aria-hidden="true">Buka gambar</span>
+          </a>
+        </figure>
+
+        <figure class="plate" id="dis" data-name="Disember 2027" data-slug="disember">
+          <figcaption class="plate-caption">
+            <span class="plate-number" aria-hidden="true">12</span>
+            <h2>Disember <span class="plate-year">2027</span></h2>
+          </figcaption>
+          <a class="plate-open" href="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/December-2027-Calendar.jpg" target="_blank" rel="noopener" aria-label="Buka gambar kalendar Disember 2027">
+            <span class="plate-media">
+              <img src="https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/December-2027-Calendar.jpg" alt="" width="1920" height="1920" loading="lazy" decoding="async" />
+              <span class="plate-status" hidden>Memuatkan gambar</span>
+            </span>
+            <span class="plate-action" aria-hidden="true">Buka gambar</span>
+          </a>
+        </figure>
+      </main>
     </div>
+
+    <section class="empty-state" id="emptyState" hidden aria-labelledby="emptyTitle">
+      <h2 id="emptyTitle">Tiada bulan untuk dipaparkan</h2>
+      <p>Senarai bulan tidak dimuatkan. Muat semula halaman untuk cuba lagi.</p>
+      <button type="button" id="reloadPage">Muat semula halaman</button>
+    </section>
+
+    <footer class="footer">
+      <p>Kalendar Malaysia 2027 oleh Zahir.</p>
+      <p>Imej kalendar dimuatkan dari repositori GitHub.</p>
+    </footer>
   </div>
 
-  <footer>
-    Kalendar Malaysia 2027 &mdash; By Zahir
-  </footer>
-
-  <!-- Scroll to Top -->
-  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll ke atas">↑</button>
-
-  <!-- Lightbox Modal -->
-  <div class="modal" id="imageModal" role="dialog" aria-label="Gambar kalendar penuh" aria-modal="true">
-    <span class="close-btn" id="closeModal" aria-label="Tutup gambar" tabindex="0">✕</span>
-    <button class="share-btn" id="shareBtn" aria-label="Kongsi gambar">↗</button>
-    <span class="modal-nav-btn prev" id="modalPrev" aria-label="Bulan sebelumnya">‹</span>
-    <span class="modal-nav-btn next" id="modalNext" aria-label="Bulan seterusnya">›</span>
-    <div class="modal-top-bar">
-      <div class="modal-month-label" id="modalMonthLabel"></div>
-    </div>
-    <div class="modal-container" id="modalContainer">
-      <div class="modal-img-wrapper">
-        <div class="modal-loader" id="modalLoader">
-          <div class="modal-spinner"></div>
-          <span>Memuatkan gambar...</span>
+  <dialog class="viewer" id="viewer" aria-labelledby="viewerMonth" aria-describedby="viewerHint">
+    <div class="viewer-shell">
+      <div class="viewer-bar">
+        <h2 class="viewer-month" id="viewerMonth">Januari 2027</h2>
+        <button id="viewerClose" type="button">Tutup</button>
+      </div>
+      <div class="viewer-stage" id="viewerStage">
+        <div class="viewer-status" id="viewerStatus">
+          <p id="viewerStatusText" role="status">Memuatkan gambar...</p>
+          <button id="viewerRetry" type="button" hidden>Cuba lagi</button>
         </div>
-        <img id="modalImage" src="" alt="Kalendar Malaysia 2027 - Bulan" draggable="false">
+        <img id="viewerImage" alt="" width="1920" height="1920" draggable="false" />
+      </div>
+      <div class="viewer-tools">
+        <div class="viewer-nav">
+          <button id="viewerPrev" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6" /></svg>
+            Sebelum
+          </button>
+          <button id="viewerNext" type="button">
+            Seterusnya
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+        <div class="viewer-zoom">
+          <button id="zoomOut" type="button" aria-label="Zum keluar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /></svg>
+          </button>
+          <button id="zoomReset" type="button">Saiz asal</button>
+          <button id="zoomIn" type="button" aria-label="Zum masuk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+        </div>
+        <div class="viewer-actions">
+          <button id="downloadBtn" type="button">Muat turun</button>
+          <button id="shareBtn" type="button">Kongsi</button>
+        </div>
+      </div>
+      <div class="viewer-meta">
+        <p class="viewer-position" id="viewerPosition">Bulan 1 daripada 12</p>
+        <p class="viewer-hint" id="viewerHint">Roda tetikus, cubit, atau dua kali klik untuk zum. Seret untuk gerak gambar. Anak panah kiri dan kanan untuk tukar bulan.</p>
+        <p class="viewer-feedback" id="viewerFeedback" role="status"></p>
       </div>
     </div>
-    <div class="longpress-toast" id="longpressToast">💾 Memuatkan untuk muat turun...</div>
-    <div class="zoom-hint" id="zoomHint">🔍 Pinch / Ctrl + roda tetikus untuk zum | Tarik untuk pan</div>
-  </div>
-
-  <div id="liveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-
+  </dialog>
   <script>
-    const monthsData = [
-      { id: "jan", name: "January 2027", img: "https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/January-2027-Calendar.jpg" },
-      { id: "feb", name: "February 2027", img: "https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/February-2027-Calendar.jpg" },
-      { id: "mac", name: "March 2027", img: "https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/March-2027-Calendar.jpg" },
-      { id: "apr", name: "April 2027", img: "https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/April-2027-Calendar.jpg" },
-      { id: "mei", name: "May 2027", img: "https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/May-2027-Calendar.jpg" },
-      { id: "jun", name: "June 2027", img: "https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/June-2027-Calendar.jpg" },
-      { id: "jul", name: "July 2027", img: "https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/July-2027-Calendar.jpg" },
-      { id: "ogo", name: "August 2027", img: "https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/August-2027-Calendar.jpg" },
-      { id: "sep", name: "September 2027", img: "https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/September-2027-Calendar.jpg" },
-      { id: "okt", name: "October 2027", img: "https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/October-2027-Calendar.jpg" },
-      { id: "nov", name: "November 2027", img: "https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/November-2027-Calendar.jpg" },
-      { id: "dis", name: "December 2027", img: "https://raw.githubusercontent.com/zahiruddin0/HTML-3/refs/heads/main/MALAYSIA%20CALENDER%202027/December-2027-Calendar.jpg" }
-    ];
+    (function () {
+      'use strict';
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const liveRegion = document.getElementById('liveRegion');
+      var root = document.documentElement;
+      var themeToggle = document.getElementById('themeToggle');
+      var themeLabel = document.getElementById('themeLabel');
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      var themeKey = 'kalendar-tema';
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    function announce(msg) {
-      liveRegion.textContent = '';
-      requestAnimationFrame(() => { liveRegion.textContent = msg; });
-    }
-
-    /* ---------- PRELOAD IMAGES ---------- */
-    function preloadImage(src) {
-      const img = new Image();
-      img.src = src;
-    }
-
-    function preloadAdjacent(monthIndex) {
-      if (monthIndex > 0) preloadImage(monthsData[monthIndex - 1].img);
-      if (monthIndex < monthsData.length - 1) preloadImage(monthsData[monthIndex + 1].img);
-    }
-
-    /* ---------- RENDER CALENDAR ---------- */
-    const gridContainer = document.getElementById('calendarGrid');
-
-    function renderCalendar() {
-      gridContainer.innerHTML = '';
-      monthsData.forEach(month => {
-        const card = document.createElement('div');
-        card.className = 'month-card';
-        card.id = month.id;
-        card.setAttribute('tabindex', '0');
-        card.setAttribute('role', 'button');
-        card.setAttribute('aria-label', `Lihat gambar penuh ${month.name}`);
-
-        const titleDiv = document.createElement('div');
-        titleDiv.className = 'month-title';
-        titleDiv.textContent = month.name;
-
-        const wrapDiv = document.createElement('div');
-        wrapDiv.className = 'month-image-wrap';
-
-        const placeholder = document.createElement('div');
-        placeholder.className = 'month-image-placeholder';
-        placeholder.innerHTML = '<div class="spinner"></div>Memuatkan...';
-
-        const imgElem = document.createElement('img');
-        imgElem.src = month.img;
-        imgElem.alt = month.name;
-        imgElem.className = 'month-image';
-        imgElem.loading = 'lazy';
-        imgElem.setAttribute('data-full', month.img);
-
-        imgElem.addEventListener('load', () => {
-          placeholder.classList.add('hidden');
-          imgElem.classList.add('loaded');
-        });
-
-        imgElem.addEventListener('error', () => {
-          placeholder.innerHTML = 'Gagal memuatkan gambar';
-        });
-
-        wrapDiv.appendChild(placeholder);
-        wrapDiv.appendChild(imgElem);
-
-        card.appendChild(titleDiv);
-        card.appendChild(wrapDiv);
-        gridContainer.appendChild(card);
-      });
-    }
-    renderCalendar();
-
-    /* ---------- THEME TOGGLE ---------- */
-    const themeBtn = document.getElementById('themeBtn');
-    const rootBody = document.body;
-
-    function setTheme(theme) {
-      rootBody.setAttribute('data-theme', theme);
-      localStorage.setItem('calendar-theme', theme);
-      themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
-      themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Tukar tema terang' : 'Tukar tema gelap');
-    }
-
-    const savedTheme = localStorage.getItem('calendar-theme');
-    if (savedTheme && (savedTheme === 'dark' || savedTheme === 'light')) {
-      setTheme(savedTheme);
-    } else {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setTheme(prefersDark ? 'dark' : 'light');
-    }
-
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-      if (!localStorage.getItem('calendar-theme')) {
-        setTheme(e.matches ? 'dark' : 'light');
+      var pageLoader = document.getElementById('pageLoader');
+      function hidePageLoader() {
+        if (!pageLoader || pageLoader.classList.contains('is-hidden')) return;
+        pageLoader.classList.add('is-hidden');
+        window.setTimeout(function () {
+          if (pageLoader && pageLoader.parentNode) pageLoader.parentNode.removeChild(pageLoader);
+        }, 500);
       }
-    });
+      window.addEventListener('load', function () {
+        window.setTimeout(hidePageLoader, 350);
+      }, { once: true });
+      window.setTimeout(hidePageLoader, 4000);
 
-    themeBtn.addEventListener('click', () => {
-      const current = rootBody.getAttribute('data-theme');
-      setTheme(current === 'dark' ? 'light' : 'dark');
-    });
-
-    /* ---------- SMOOTH SCROLL NAVIGATION ---------- */
-    function getNavHeight() {
-      const nav = document.querySelector('.nav-container');
-      return nav ? nav.offsetHeight : 0;
-    }
-
-    document.querySelectorAll('.month-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const monthId = btn.getAttribute('data-month');
-        const targetCard = document.getElementById(monthId);
-        if (targetCard) {
-          const cardRect = targetCard.getBoundingClientRect();
-          const navHeight = getNavHeight();
-          const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-          const viewportHeight = window.innerHeight;
-          const cardCenter = cardRect.top + scrollTop + cardRect.height / 2;
-          const targetScroll = cardCenter - navHeight - (viewportHeight - navHeight) / 2;
-
-          window.scrollTo({
-            top: Math.max(0, targetScroll),
-            behavior: prefersReducedMotion ? 'auto' : 'smooth'
-          });
-
-          targetCard.classList.add('highlight');
-          setTimeout(() => targetCard.classList.remove('highlight'), 800);
-        }
-      });
-    });
-
-    /* ---------- SCROLL SPY: ACTIVE MONTH INDICATOR ---------- */
-    const monthBtns = document.querySelectorAll('.month-btn');
-    let scrollSpyEnabled = true;
-
-    function updateActiveMonth() {
-      if (!scrollSpyEnabled) return;
-      const navHeight = getNavHeight();
-      const viewportMiddle = navHeight + (window.innerHeight - navHeight) / 2;
-      let closestCard = null;
-      let closestDist = Infinity;
-
-      monthsData.forEach(month => {
-        const card = document.getElementById(month.id);
-        if (!card) return;
-        const rect = card.getBoundingClientRect();
-        const cardCenter = rect.top + rect.height / 2;
-        const dist = Math.abs(cardCenter - viewportMiddle);
-        if (dist < closestDist) {
-          closestDist = dist;
-          closestCard = month.id;
-        }
-      });
-
-      if (closestCard) {
-        monthBtns.forEach(btn => {
-          btn.classList.toggle('active', btn.getAttribute('data-month') === closestCard);
-        });
-      }
-    }
-
-    let scrollSpyTimer;
-    window.addEventListener('scroll', () => {
-      clearTimeout(scrollSpyTimer);
-      scrollSpyTimer = setTimeout(updateActiveMonth, 50);
-    }, { passive: true });
-
-    updateActiveMonth();
-
-    /* ---------- SCROLL TO TOP BUTTON ---------- */
-    const scrollTopBtn = document.getElementById('scrollTopBtn');
-
-    window.addEventListener('scroll', () => {
-      if (window.pageYOffset > 400) {
-        scrollTopBtn.classList.add('visible');
-      } else {
-        scrollTopBtn.classList.remove('visible');
-      }
-    }, { passive: true });
-
-    scrollTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    });
-
-    /* ========== LIGHTBOX + ZOOM + PAN ========== */
-    const modal = document.getElementById('imageModal');
-    const modalImg = document.getElementById('modalImage');
-    const closeModalBtn = document.getElementById('closeModal');
-    const modalContainerDiv = document.getElementById('modalContainer');
-    const modalLoader = document.getElementById('modalLoader');
-    const zoomHint = document.getElementById('zoomHint');
-    const modalPrev = document.getElementById('modalPrev');
-    const modalNext = document.getElementById('modalNext');
-    const modalMonthLabel = document.getElementById('modalMonthLabel');
-    const shareBtn = document.getElementById('shareBtn');
-    const longpressToast = document.getElementById('longpressToast');
-
-    let scale = 1;
-    let translateX = 0, translateY = 0;
-    let isDragging = false;
-    let startX = 0, startY = 0;
-    let currentModalMonthIndex = -1;
-
-    let initialPinchDist = 0;
-    let initialScale = 1;
-    let initialTransX = 0, initialTransY = 0;
-    let pinchCenterX = 0, pinchCenterY = 0;
-
-    /* Swipe tracking */
-    let swipeStartX = 0, swipeStartY = 0;
-    let swipeStartTime = 0;
-    let isSwiping = false;
-
-    /* Swipe down to close tracking */
-    let swipeDownStartY = 0;
-    let isSwipeDown = false;
-
-    /* Long press tracking */
-    let longpressTimer = null;
-
-    function resetImageTransform() {
-      scale = 1;
-      translateX = 0;
-      translateY = 0;
-      applyTransform();
-    }
-
-    function applyTransform() {
-      modalImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
-      modalImg.classList.toggle('zoomed', scale > 1);
-    }
-
-    function constrainPan() {
-      if (!modalImg.naturalWidth || !modalImg.naturalHeight) return;
-      const viewW = window.innerWidth;
-      const viewH = window.innerHeight;
-      const scaledW = modalImg.naturalWidth * scale;
-      const scaledH = modalImg.naturalHeight * scale;
-      let maxX = Math.max(0, (scaledW - viewW) / 2);
-      let maxY = Math.max(0, (scaledH - viewH) / 2);
-      if (scaledW <= viewW) maxX = 0;
-      if (scaledH <= viewH) maxY = 0;
-      translateX = Math.min(maxX, Math.max(-maxX, translateX));
-      translateY = Math.min(maxY, Math.max(-maxY, translateY));
-    }
-
-    function updateModalNavButtons() {
-      modalPrev.classList.toggle('disabled', currentModalMonthIndex <= 0);
-      modalNext.classList.toggle('disabled', currentModalMonthIndex >= monthsData.length - 1);
-      modalMonthLabel.textContent = monthsData[currentModalMonthIndex].name;
-    }
-
-    function navigateModal(newIndex) {
-      if (newIndex < 0 || newIndex >= monthsData.length) return;
-      resetImageTransform();
-      openModal(monthsData[newIndex].img, null, newIndex);
-    }
-
-    function openModal(imgSrc, startRect, monthIndex) {
-      currentModalMonthIndex = monthIndex;
-      resetImageTransform();
-      modalLoader.classList.remove('hidden');
-      modalImg.style.opacity = '0';
-      modalImg.src = imgSrc;
-      modalImg.alt = monthsData[monthIndex].name;
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-      updateModalNavButtons();
-      preloadAdjacent(monthIndex);
-
-      if (prefersReducedMotion) {
-        modalImg.style.transition = 'none';
-        modalImg.style.transform = 'translate(0px, 0px) scale(1)';
-        modalImg.style.opacity = '1';
-        if (modalImg.complete && modalImg.naturalWidth) {
-          modalLoader.classList.add('hidden');
-        }
-        announce(`Gambar penuh ${monthsData[monthIndex].name} dibuka`);
-        return;
-      }
-
-      modalImg.style.transition = 'transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2), opacity 0.3s';
-      if (startRect) {
-        const viewCenterX = window.innerWidth / 2;
-        const viewCenterY = window.innerHeight / 2;
-        const imgCenterX = startRect.left + startRect.width / 2;
-        const imgCenterY = startRect.top + startRect.height / 2;
-        const offsetX = imgCenterX - viewCenterX;
-        const offsetY = imgCenterY - viewCenterY;
-        const startScale = Math.min(0.4, (startRect.width / window.innerWidth) * 0.8);
-        modalImg.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${startScale})`;
-      } else {
-        modalImg.style.transform = 'scale(0.7)';
-      }
-      modalImg.style.opacity = '0';
-
-      setTimeout(() => {
-        modalImg.style.transition = 'transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 0.35s';
-        modalImg.style.transform = 'translate(0px, 0px) scale(1)';
-        modalImg.style.opacity = '1';
-        setTimeout(() => {
-          scale = 1;
-          translateX = 0;
-          translateY = 0;
-          applyTransform();
-          modalImg.style.transition = '';
-        }, 580);
-      }, 20);
-
-      announce(`Gambar penuh ${monthsData[monthIndex].name} dibuka`);
-    }
-
-    function closeModal() {
-      if (!modal.classList.contains('active')) return;
-      document.body.style.overflow = '';
-
-      if (prefersReducedMotion) {
-        modal.classList.remove('active');
-        resetImageTransform();
-        announce('Gambar ditutup');
-        return;
-      }
-
-      modalImg.style.transition = 'transform 0.3s ease, opacity 0.25s';
-      modalImg.style.transform = 'scale(0.85)';
-      modalImg.style.opacity = '0';
-      setTimeout(() => {
-        modal.classList.remove('active');
-        resetImageTransform();
-        modalImg.style.transition = '';
-        announce('Gambar ditutup');
-      }, 280);
-    }
-
-    document.addEventListener('click', (e) => {
-      const card = e.target.closest('.month-card');
-      if (card && !modal.classList.contains('active')) {
-        const imgElement = card.querySelector('img');
-        if (imgElement) {
-          const monthIndex = monthsData.findIndex(m => m.id === card.id);
-          const rect = imgElement.getBoundingClientRect();
-          openModal(imgElement.getAttribute('data-full') || imgElement.src, rect, monthIndex);
-        }
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      const card = e.target.closest('.month-card');
-      if (card && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        card.click();
-      }
-    });
-
-    closeModalBtn.addEventListener('click', closeModal);
-    modalPrev.addEventListener('click', () => navigateModal(currentModalMonthIndex - 1));
-    modalNext.addEventListener('click', () => navigateModal(currentModalMonthIndex + 1));
-
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal || e.target === modalContainerDiv) closeModal();
-    });
-
-    modalImg.addEventListener('load', () => {
-      modalLoader.classList.add('hidden');
-    });
-
-    /* ---------- SHARE BUTTON ---------- */
-    shareBtn.addEventListener('click', async () => {
-      if (currentModalMonthIndex < 0) return;
-      const month = monthsData[currentModalMonthIndex];
-
-      if (navigator.share) {
+      function storedTheme() {
         try {
-          const response = await fetch(month.img);
-          const blob = await response.blob();
-          const file = new File([blob], `${month.id}-2027.jpg`, { type: 'image/jpeg' });
-
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({
-              title: `Kalendar Malaysia - ${month.name}`,
-              text: `Kalendar Malaysia ${month.name}`,
-              files: [file]
-            });
-          } else {
-            await navigator.share({
-              title: `Kalendar Malaysia - ${month.name}`,
-              text: `Kalendar Malaysia ${month.name}`,
-              url: month.img
-            });
-          }
-        } catch (err) {
-          if (err.name !== 'AbortError') {
-            fallbackShare(month);
-          }
-        }
-      } else {
-        fallbackShare(month);
+          var value = localStorage.getItem(themeKey) || localStorage.getItem('calendar-theme');
+          if (value === 'malam' || value === 'dark') return 'malam';
+          if (value === 'siang' || value === 'light') return 'siang';
+        } catch (error) {}
+        return null;
       }
-    });
 
-    function fallbackShare(month) {
-      const url = `https://wa.me/?text=${encodeURIComponent(`Kalendar Malaysia ${month.name}\n${month.img}`)}`;
-      window.open(url, '_blank');
-    }
-
-    /* ---------- LONG PRESS TO DOWNLOAD ---------- */
-    function startLongpress(e) {
-      if (scale > 1) return;
-      longpressTimer = setTimeout(() => {
-        longpressToast.classList.add('show');
-        const a = document.createElement('a');
-        a.href = modalImg.src;
-        a.download = `kalendar-malaysia-${monthsData[currentModalMonthIndex].id}-2027.jpg`;
-        a.target = '_blank';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        announce('Gambar dimuat turun');
-        setTimeout(() => longpressToast.classList.remove('show'), 2000);
-      }, 600);
-    }
-
-    function cancelLongpress() {
-      clearTimeout(longpressTimer);
-      longpressTimer = null;
-    }
-
-    modalImg.addEventListener('mousedown', (e) => {
-      if (e.button === 0) startLongpress(e);
-    });
-
-    modalImg.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 1 && scale <= 1) startLongpress(e);
-    }, { passive: true });
-
-    modalImg.addEventListener('mouseup', cancelLongpress);
-    modalImg.addEventListener('mouseleave', cancelLongpress);
-    modalImg.addEventListener('touchend', cancelLongpress);
-    modalImg.addEventListener('touchmove', cancelLongpress);
-
-    /* ---------- ZOOM with Wheel ---------- */
-    modalContainerDiv.addEventListener('wheel', (e) => {
-      if (!modal.classList.contains('active')) return;
-      e.preventDefault();
-      const delta = e.deltaY > 0 ? 0.92 : 1.08;
-      let newScale = scale * delta;
-      newScale = Math.min(Math.max(1, newScale), 6);
-      if (Math.abs(newScale - scale) < 0.01) return;
-
-      const mouseX = e.clientX;
-      const mouseY = e.clientY;
-      const rect = modalImg.getBoundingClientRect();
-      const ratioX = (mouseX - rect.left) / rect.width;
-      const ratioY = (mouseY - rect.top) / rect.height;
-      const oldScale = scale;
-      scale = newScale;
-      const dx = (ratioX - 0.5) * (rect.width * (scale / oldScale - 1));
-      const dy = (ratioY - 0.5) * (rect.height * (scale / oldScale - 1));
-      translateX += dx;
-      translateY += dy;
-      constrainPan();
-      applyTransform();
-    }, { passive: false });
-
-    /* ---------- PAN with Mouse ---------- */
-    modalImg.addEventListener('mousedown', (e) => {
-      if (!modal.classList.contains('active') || scale <= 1) return;
-      e.preventDefault();
-      isDragging = true;
-      startX = e.clientX - translateX;
-      startY = e.clientY - translateY;
-      modalImg.style.transition = 'none';
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      if (!isDragging || !modal.classList.contains('active')) return;
-      e.preventDefault();
-      translateX = e.clientX - startX;
-      translateY = e.clientY - startY;
-      constrainPan();
-      applyTransform();
-    });
-
-    window.addEventListener('mouseup', () => {
-      if (isDragging) {
-        isDragging = false;
-        modalImg.style.transition = '';
-      }
-    });
-
-    /* ---------- TOUCH: PAN, PINCH, SWIPE & SWIPE DOWN ---------- */
-    modalImg.addEventListener('touchstart', (e) => {
-      if (!modal.classList.contains('active')) return;
-      if (e.touches.length === 2) {
-        e.preventDefault();
-        const t1 = e.touches[0], t2 = e.touches[1];
-        initialPinchDist = Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
-        initialScale = scale;
-        initialTransX = translateX;
-        initialTransY = translateY;
-        pinchCenterX = (t1.clientX + t2.clientX) / 2;
-        pinchCenterY = (t1.clientY + t2.clientY) / 2;
-        modalImg.style.transition = 'none';
-        isSwiping = false;
-        isSwipeDown = false;
-      } else if (e.touches.length === 1) {
-        const touch = e.touches[0];
-        swipeStartX = touch.clientX;
-        swipeStartY = touch.clientY;
-        swipeDownStartY = touch.clientY;
-        swipeStartTime = Date.now();
-        isSwiping = true;
-        isSwipeDown = true;
-
-        if (scale > 1) {
-          e.preventDefault();
-          isDragging = true;
-          startX = touch.clientX - translateX;
-          startY = touch.clientY - translateY;
-          modalImg.style.transition = 'none';
+      function syncThemeUI() {
+        var next = root.dataset.theme === 'malam' ? 'siang' : 'malam';
+        themeLabel.textContent = next === 'malam' ? 'Tema malam' : 'Tema siang';
+        themeToggle.setAttribute('aria-label', 'Tukar ke tema ' + next);
+        if (themeMeta) {
+          themeMeta.setAttribute('content', root.dataset.theme === 'malam' ? '#0f1822' : '#e9f0f7');
         }
       }
-    }, { passive: false });
 
-    modalImg.addEventListener('touchmove', (e) => {
-      if (!modal.classList.contains('active')) return;
-      if (e.touches.length === 2) {
-        e.preventDefault();
-        isSwiping = false;
-        isSwipeDown = false;
-        const t1 = e.touches[0], t2 = e.touches[1];
-        const currentDist = Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
-        if (initialPinchDist > 0) {
-          let newScale = initialScale * (currentDist / initialPinchDist);
-          newScale = Math.min(Math.max(1, newScale), 6);
-          scale = newScale;
-          const cx = (t1.clientX + t2.clientX) / 2;
-          const cy = (t1.clientY + t2.clientY) / 2;
-          translateX = initialTransX + (cx - pinchCenterX);
-          translateY = initialTransY + (cy - pinchCenterY);
-          constrainPan();
-          applyTransform();
+      function setTheme(theme, persist) {
+        root.dataset.theme = theme;
+        if (persist) {
+          try {
+            localStorage.setItem(themeKey, theme);
+            localStorage.removeItem('calendar-theme');
+          } catch (error) {}
         }
-      } else if (e.touches.length === 1) {
-        const touch = e.touches[0];
-        const dx = Math.abs(touch.clientX - swipeStartX);
-        const dy = touch.clientY - swipeStartY;
-
-        if (dx > 10 || dy < -10) {
-          isSwipeDown = false;
-        }
-
-        if (isDragging && scale > 1) {
-          e.preventDefault();
-          isSwiping = false;
-          translateX = touch.clientX - startX;
-          translateY = touch.clientY - startY;
-          constrainPan();
-          applyTransform();
-        }
+        syncThemeUI();
       }
-    }, { passive: false });
 
-    modalImg.addEventListener('touchend', (e) => {
-      if (e.touches.length === 0) {
-        isDragging = false;
-        modalImg.style.transition = '';
+      themeToggle.addEventListener('click', function () {
+        setTheme(root.dataset.theme === 'malam' ? 'siang' : 'malam', true);
+      });
+      syncThemeUI();
 
-        /* Swipe left/right navigation */
-        if (isSwiping && scale <= 1) {
-          const dx = e.changedTouches[0].clientX - swipeStartX;
-          const dy = e.changedTouches[0].clientY - swipeStartY;
-          const dt = Date.now() - swipeStartTime;
-          const absDx = Math.abs(dx);
-          const absDy = Math.abs(dy);
+      var systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+      function followSystem(event) {
+        if (!storedTheme()) setTheme(event.matches ? 'malam' : 'siang', false);
+      }
+      if (systemTheme.addEventListener) systemTheme.addEventListener('change', followSystem);
+      else if (systemTheme.addListener) systemTheme.addListener(followSystem);
 
-          if (absDx > 60 && absDx > absDy * 1.5 && dt < 500) {
-            if (dx < 0 && currentModalMonthIndex < monthsData.length - 1) {
-              navigateModal(currentModalMonthIndex + 1);
-            } else if (dx > 0 && currentModalMonthIndex > 0) {
-              navigateModal(currentModalMonthIndex - 1);
+      var plates = Array.prototype.slice.call(document.querySelectorAll('.plate'));
+      var links = Array.prototype.slice.call(document.querySelectorAll('.index-link'));
+      var linkList = document.querySelector('.index-list');
+      var layout = document.querySelector('.layout');
+      var emptyState = document.getElementById('emptyState');
+      var reloadPage = document.getElementById('reloadPage');
+      var activeId = null;
+      var activeLock = null;
+
+      var months = plates.map(function (plate) {
+        var img = plate.querySelector('img');
+        var name = plate.dataset.name;
+        return {
+          id: plate.id,
+          name: name,
+          label: name.replace(' 2027', ''),
+          slug: plate.dataset.slug,
+          url: img ? img.src : ''
+        };
+      });
+
+      var smoothEngine = (function () {
+        if (reduceMotion.matches) return null;
+        document.documentElement.style.scrollBehavior = 'auto';
+        var html = document.documentElement;
+        var LERP = 0.1;
+        var WHEEL_LINE = 100 / 6;
+        var target = window.pageYOffset;
+        var animated = target;
+        var raf = 0;
+        var time = 0;
+        var running = false;
+
+        function limit() { return Math.max(0, html.scrollHeight - window.innerHeight); }
+        function clamp(y) { return Math.max(0, Math.min(limit(), y)); }
+        function actual() { return window.pageYOffset; }
+
+        function frame(now) {
+          raf = 0;
+          var dt = time ? Math.max(0, (now - time) / 1000) : 0;
+          time = now;
+          if (running) {
+            animated += (target - animated) * (1 - Math.exp(-LERP * 60 * dt));
+            if (Math.round(animated) === Math.round(target)) {
+              animated = target;
+              running = false;
             }
-            isSwiping = false;
-            isSwipeDown = false;
+            window.scrollTo(0, animated);
+          }
+          if (running) raf = window.requestAnimationFrame(frame);
+          else time = 0;
+        }
+
+        function wake() {
+          if (!raf) {
+            time = 0;
+            raf = window.requestAnimationFrame(frame);
+          }
+        }
+
+        function scrollTo(y, opts) {
+          opts = opts || {};
+          target = clamp(y);
+          if (opts.immediate) {
+            animated = target;
+            window.scrollTo(0, target);
+            running = false;
             return;
           }
+          running = true;
+          wake();
         }
 
-        /* Swipe down to close */
-        if (isSwipeDown && scale <= 1) {
-          const dy = e.changedTouches[0].clientY - swipeDownStartY;
-          const dt = Date.now() - swipeStartTime;
-          if (dy > 100 && dt < 400) {
-            closeModal();
+        window.addEventListener('wheel', function (e) {
+          if (e.ctrlKey || e.defaultPrevented) return;
+          if (document.body.classList.contains('has-viewer')) return;
+          var mult = e.deltaMode === 1 ? WHEEL_LINE : e.deltaMode === 2 ? window.innerHeight : 1;
+          var dy = e.deltaY * mult;
+          if (!dy) return;
+          if (e.cancelable) e.preventDefault();
+          target = clamp((running ? target : actual()) + dy);
+          running = true;
+          wake();
+        }, { passive: false });
+
+        window.addEventListener('scroll', function () {
+          if (!running) {
+            var y = actual();
+            animated = y;
+            target = y;
+          }
+        }, { passive: true });
+
+        window.addEventListener('resize', function () {
+          target = clamp(target);
+          animated = clamp(animated);
+        });
+
+        return { scrollTo: scrollTo, clamp: clamp, actual: actual };
+      })();
+
+      function scrollBehavior() {
+        return reduceMotion.matches ? 'auto' : 'smooth';
+      }
+
+      function smoothScrollTo(top, duration) {
+        if (smoothEngine) {
+          smoothEngine.scrollTo(top);
+          return;
+        }
+        window.scrollTo({ top: top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      }
+
+      function setActive(id) {
+        if (!id || id === activeId) return;
+        activeId = id;
+        links.forEach(function (link) {
+          var on = link.dataset.target === id;
+          link.classList.toggle('is-active', on);
+          if (on) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        if (linkList && window.matchMedia('(max-width: 759px)').matches) {
+          var current = linkList.querySelector('.index-link[data-target="' + id + '"]');
+          if (!current) return;
+          var listPadding = parseFloat(window.getComputedStyle(linkList).paddingLeft) || 0;
+          var contentOrigin = linkList.offsetLeft + linkList.clientLeft + listPadding;
+          var left = current.offsetLeft - contentOrigin - 16;
+          var right = current.offsetLeft - contentOrigin + current.offsetWidth + 16;
+          if (left < linkList.scrollLeft || right > linkList.scrollLeft + linkList.clientWidth) {
+            linkList.scrollTo({ left: Math.max(0, left), behavior: scrollBehavior() });
+          }
+        }
+      }
+
+      function updateActive() {
+        if (!plates.length || activeLock) return;
+        // Right-column plates start 48px lower; compare plates as a row before switching.
+        var threshold = window.matchMedia('(max-width: 759px)').matches ? 96 : 140;
+        var lastTop = -Infinity;
+        var lastPlate = null;
+        plates.forEach(function (plate) {
+          var top = plate.getBoundingClientRect().top;
+          if (top <= threshold && top >= lastTop) {
+            lastTop = top;
+            lastPlate = plate;
+          }
+        });
+        var found = plates[0];
+        if (lastPlate) {
+          var rowTop = Infinity;
+          var row = [];
+          plates.forEach(function (plate) {
+            var top = plate.getBoundingClientRect().top;
+            if (top <= threshold && Math.abs(top - lastTop) <= 64) {
+              row.push(plate);
+              if (top < rowTop) rowTop = top;
+            }
+          });
+          found = row[0];
+          if (row.length > 1) {
+            var height = row[0].getBoundingClientRect().height || 1;
+            var progress = (threshold - rowTop) / height;
+            if (progress >= 0.5) found = row[row.length - 1];
+          }
+        } else {
+          var nearest = Infinity;
+          plates.forEach(function (plate) {
+            var distance = Math.abs(plate.getBoundingClientRect().top - threshold);
+            if (distance < nearest) {
+              nearest = distance;
+              found = plate;
+            }
+          });
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          found = plates[plates.length - 1];
+        }
+        setActive(found.id);
+      }
+
+      var scrollQueued = false;
+      function queueActive() {
+        if (scrollQueued) return;
+        scrollQueued = true;
+        requestAnimationFrame(function () {
+          scrollQueued = false;
+          updateActive();
+        });
+      }
+
+      window.addEventListener('scroll', queueActive, { passive: true });
+      window.addEventListener('resize', queueActive);
+
+      var lockTimer = 0;
+      var lockExpected = null;
+
+      function lockActive(id, expected) {
+        activeLock = id;
+        lockExpected = typeof expected === 'number' ? expected : null;
+        window.clearTimeout(lockTimer);
+        setActive(id);
+      }
+
+      function releaseActiveLock() {
+        if (!activeLock) return;
+        window.clearTimeout(lockTimer);
+        activeLock = null;
+        lockExpected = null;
+        queueActive();
+      }
+
+      function settleActiveLock() {
+        if (!activeLock) return;
+        window.clearTimeout(lockTimer);
+        lockTimer = window.setTimeout(function () {
+          if (!activeLock) return;
+          // Keep the clicked month if the scroll landed where expected; release only after a real move.
+          if (lockExpected !== null && Math.abs(window.scrollY - lockExpected) <= 2) return;
+          releaseActiveLock();
+        }, 200);
+      }
+
+      // Match scrollIntoView's landing position, scroll-margin included, so the lock can detect a user move.
+      function targetScrollTop(target) {
+        var margin = parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+        var top = window.scrollY + target.getBoundingClientRect().top - margin;
+        var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        return Math.round(Math.min(Math.max(0, top), max));
+      }
+
+      window.addEventListener('scroll', settleActiveLock, { passive: true });
+      // Any real input hands control back to the scroll-spy.
+      window.addEventListener('wheel', releaseActiveLock, { passive: true });
+      window.addEventListener('touchstart', releaseActiveLock, { passive: true });
+      window.addEventListener('pointerdown', releaseActiveLock);
+      window.addEventListener('keydown', releaseActiveLock);
+      window.addEventListener('resize', releaseActiveLock);
+
+      links.forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          if (event.defaultPrevented || event.button !== 0) return;
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          var target = document.getElementById(link.dataset.target);
+          if (!target) return;
+          event.preventDefault();
+          var top = targetScrollTop(target);
+          lockActive(link.dataset.target, top);
+          if (reduceMotion.matches) {
+            target.scrollIntoView({ behavior: 'auto', block: 'start' });
+          } else {
+            smoothScrollTo(top, 900);
+          }
+          try {
+            history.replaceState(null, '', '#' + link.dataset.target);
+          } catch (error) {
+            location.hash = '#' + link.dataset.target;
+          }
+        });
+      });
+
+      if (!plates.length) {
+        if (layout) layout.hidden = true;
+        if (emptyState) emptyState.hidden = false;
+      } else {
+        updateActive();
+      }
+
+      if (reloadPage) {
+        reloadPage.addEventListener('click', function () { window.location.reload(); });
+      }
+
+      plates.forEach(function (plate) {
+        var img = plate.querySelector('img');
+        var status = plate.querySelector('.plate-status');
+        var link = plate.querySelector('.plate-open');
+        var baseLabel = link ? link.getAttribute('aria-label') || '' : '';
+        if (!img || !status) return;
+
+        function mark(state, message) {
+          plate.classList.remove('is-loading', 'is-error', 'is-ready');
+          plate.classList.add('is-' + state);
+          if (state === 'ready') {
+            status.hidden = true;
+            status.textContent = '';
+          } else {
+            status.hidden = false;
+            status.textContent = message;
+          }
+          if (link) {
+            link.setAttribute('aria-label', state === 'ready' ? baseLabel : message + ' ' + baseLabel);
           }
         }
 
-        isSwiping = false;
-        isSwipeDown = false;
-      }
-      if (e.touches.length < 2) {
-        initialPinchDist = 0;
-      }
-    });
+        if (img.complete) {
+          if (img.naturalWidth > 0) mark('ready', '');
+          else mark('error', 'Gambar gagal dimuatkan. Buka untuk cuba lagi.');
+        } else {
+          mark('loading', 'Memuatkan gambar');
+        }
 
-    /* ---------- DOUBLE CLICK ZOOM ---------- */
-    modalImg.addEventListener('dblclick', (e) => {
-      if (!modal.classList.contains('active')) return;
-      e.preventDefault();
-      if (scale > 1.2) {
-        resetImageTransform();
-        constrainPan();
+        img.addEventListener('load', function () { mark('ready', ''); });
+        img.addEventListener('error', function () { mark('error', 'Gambar gagal dimuatkan. Buka untuk cuba lagi.'); });
+      });
+
+      var viewer = document.getElementById('viewer');
+      var viewerMonth = document.getElementById('viewerMonth');
+      var viewerPosition = document.getElementById('viewerPosition');
+      var viewerImage = document.getElementById('viewerImage');
+      var viewerStage = document.getElementById('viewerStage');
+      var viewerStatus = document.getElementById('viewerStatus');
+      var viewerStatusText = document.getElementById('viewerStatusText');
+      var viewerRetry = document.getElementById('viewerRetry');
+      var viewerFeedback = document.getElementById('viewerFeedback');
+      var viewerClose = document.getElementById('viewerClose');
+      var viewerPrev = document.getElementById('viewerPrev');
+      var viewerNext = document.getElementById('viewerNext');
+      var zoomIn = document.getElementById('zoomIn');
+      var zoomOut = document.getElementById('zoomOut');
+      var zoomReset = document.getElementById('zoomReset');
+      var downloadBtn = document.getElementById('downloadBtn');
+      var shareBtn = document.getElementById('shareBtn');
+
+      var current = 0;
+      var lastTrigger = null;
+      var viewerReady = false;
+      // Ignore load and error events from a month that is no longer open.
+      var imageToken = 0;
+      var scale = 1;
+      var tx = 0;
+      var ty = 0;
+      var feedbackTimer = null;
+      var prefetched = Object.create(null);
+
+      function showFeedback(message) {
+        clearTimeout(feedbackTimer);
+        viewerFeedback.textContent = message;
+        if (message) {
+          feedbackTimer = setTimeout(function () {
+            viewerFeedback.textContent = '';
+          }, 8000);
+        }
+      }
+
+      function stageContent() {
+        var style = window.getComputedStyle(viewerStage);
+        return {
+          width: viewerStage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
+          height: viewerStage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)
+        };
+      }
+
+      // Keep the zoomed image inside the stage while dragging.
+      function clampPan() {
+        var content = stageContent();
+        var maxX = Math.max(0, (viewerImage.offsetWidth * scale - content.width) / 2);
+        var maxY = Math.max(0, (viewerImage.offsetHeight * scale - content.height) / 2);
+        tx = Math.min(maxX, Math.max(-maxX, tx));
+        ty = Math.min(maxY, Math.max(-maxY, ty));
+      }
+
+      function applyTransform() {
+        var focused = document.activeElement;
+        viewerImage.style.transform = 'translate3d(' + tx + 'px, ' + ty + 'px, 0) scale(' + scale + ')';
+        viewerStage.classList.toggle('is-zoomed', scale > 1.001);
+        zoomIn.disabled = !viewerReady || scale >= 3.999;
+        zoomOut.disabled = !viewerReady || scale <= 1.001;
+        zoomReset.disabled = !viewerReady || scale <= 1.001;
+        if (viewer.open && focused && focused.disabled) {
+          var fallback = !zoomIn.disabled ? zoomIn : (!zoomOut.disabled ? zoomOut : viewerClose);
+          fallback.focus();
+        }
+      }
+
+      function resetZoom() {
+        scale = 1;
+        tx = 0;
+        ty = 0;
         applyTransform();
-      } else {
-        const rect = modalImg.getBoundingClientRect();
-        const ratioX = (e.clientX - rect.left) / rect.width;
-        const ratioY = (e.clientY - rect.top) / rect.height;
-        const oldScale = scale;
-        scale = 2.2;
-        translateX += (ratioX - 0.5) * (rect.width * (scale / oldScale - 1));
-        translateY += (ratioY - 0.5) * (rect.height * (scale / oldScale - 1));
-        constrainPan();
+      }
+
+      function zoomTo(nextScale, clientX, clientY) {
+        if (!viewerReady) return;
+        nextScale = Math.min(4, Math.max(1, nextScale));
+        if (Math.abs(nextScale - scale) < 0.001) return;
+        var rect = viewerStage.getBoundingClientRect();
+        var px = clientX - (rect.left + rect.width / 2);
+        var py = clientY - (rect.top + rect.height / 2);
+        var ratio = nextScale / scale;
+        tx = px - ratio * (px - tx);
+        ty = py - ratio * (py - ty);
+        scale = nextScale;
+        clampPan();
         applyTransform();
       }
-    });
 
-    /* ---------- KEYBOARD: ESCAPE & ARROW NAVIGATION ---------- */
-    document.addEventListener('keydown', (e) => {
-      if (!modal.classList.contains('active')) return;
-
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closeModal();
-        return;
+      function stageCentre() {
+        var rect = viewerStage.getBoundingClientRect();
+        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
       }
 
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        navigateModal(currentModalMonthIndex + 1);
+      function prefetch(index) {
+        var month = months[index];
+        if (!month || !month.url || prefetched[month.url]) return;
+        prefetched[month.url] = true;
+        var image = new Image();
+        image.decoding = 'async';
+        image.src = month.url;
       }
 
-      if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        navigateModal(currentModalMonthIndex - 1);
+      function prefetchNeighbours() {
+        prefetch(current - 1);
+        prefetch(current + 1);
       }
-    });
 
-    /* ---------- ZOOM HINT ---------- */
-    function updateZoomHint() {
-      if ('ontouchstart' in window) {
-        zoomHint.textContent = '🔍 Cencung untuk zum | Cengkam untuk pan | Swipe kiri/kanan navigasi | Swipe bawah tutup';
-      } else {
-        zoomHint.textContent = '🔍 Ctrl + roda tetikus untuk zum | Klik gambar untuk pan | ← → navigasi';
+      function markViewerReady(token) {
+        if (token !== imageToken) return;
+        viewerReady = true;
+        viewerImage.classList.add('is-ready');
+        viewerStatus.hidden = true;
+        applyTransform();
+        prefetchNeighbours();
       }
-    }
-    updateZoomHint();
+
+      function markViewerError(token) {
+        if (token !== imageToken) return;
+        viewerReady = false;
+        viewerImage.classList.remove('is-ready');
+        viewerStatus.hidden = false;
+        viewerStatusText.textContent = 'Gambar gagal dimuatkan. Periksa sambungan anda, kemudian cuba lagi.';
+        viewerRetry.hidden = false;
+        applyTransform();
+      }
+
+      function loadViewerImage(forceReload) {
+        var month = months[current];
+        if (!month) return;
+        var token = ++imageToken;
+        viewerReady = false;
+        viewerImage.classList.remove('is-ready');
+        viewerStatus.hidden = false;
+        viewerStatusText.textContent = 'Memuatkan gambar ' + month.label + '...';
+        viewerRetry.hidden = true;
+        viewerImage.alt = 'Gambar kalendar Malaysia 2027 bulan ' + month.label + '.';
+        applyTransform();
+
+        var url = month.url;
+        var separator = url.indexOf('?') === -1 ? '?' : '&';
+        if (forceReload) {
+          viewerImage.src = url + separator + 'r=' + Date.now();
+        } else if (viewerImage.getAttribute('src') !== url) {
+          viewerImage.src = url;
+        } else if (viewerImage.complete) {
+          if (viewerImage.naturalWidth > 0) {
+            markViewerReady(token);
+            return;
+          }
+          viewerImage.src = url + separator + 'r=' + Date.now();
+        }
+      }
+
+      function syncViewerChrome() {
+        var month = months[current];
+        if (!month) return;
+        viewerMonth.textContent = month.name;
+        viewerPosition.textContent = 'Bulan ' + (current + 1) + ' daripada ' + months.length;
+        viewerPrev.disabled = current === 0;
+        viewerNext.disabled = current === months.length - 1;
+      }
+
+      function goTo(index) {
+        if (index < 0 || index >= months.length || index === current) return;
+        current = index;
+        syncViewerChrome();
+        resetZoom();
+        showFeedback('');
+        loadViewerImage(false);
+      }
+
+      function openViewer(index, trigger) {
+        current = index;
+        lastTrigger = trigger || null;
+        syncViewerChrome();
+        resetZoom();
+        showFeedback('');
+        viewer.showModal();
+        document.body.classList.add('has-viewer');
+        loadViewerImage(false);
+        viewerClose.focus();
+      }
+
+      document.querySelectorAll('.plate-open').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          if (event.defaultPrevented || event.button !== 0) return;
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          var plate = link.closest('.plate');
+          var index = plates.indexOf(plate);
+          if (index < 0) return;
+          event.preventDefault();
+          openViewer(index, link);
+        });
+      });
+
+      viewerClose.addEventListener('click', function () { viewer.close(); });
+
+      viewer.addEventListener('close', function () {
+        document.body.classList.remove('has-viewer');
+        imageToken++;
+        viewerReady = false;
+        resetZoom();
+        showFeedback('');
+        if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+      });
+
+      viewerPrev.addEventListener('click', function () { goTo(current - 1); });
+      viewerNext.addEventListener('click', function () { goTo(current + 1); });
+      viewerRetry.addEventListener('click', function () { loadViewerImage(true); });
+
+      zoomIn.addEventListener('click', function () {
+        var centre = stageCentre();
+        zoomTo(scale + 0.5, centre.x, centre.y);
+      });
+      zoomOut.addEventListener('click', function () {
+        var centre = stageCentre();
+        zoomTo(scale - 0.5, centre.x, centre.y);
+      });
+      zoomReset.addEventListener('click', resetZoom);
+
+      viewerImage.addEventListener('load', function () { markViewerReady(imageToken); });
+      viewerImage.addEventListener('error', function () { markViewerError(imageToken); });
+
+      viewerImage.addEventListener('dblclick', function (event) {
+        zoomTo(scale > 1.001 ? 1 : 2, event.clientX, event.clientY);
+      });
+
+      viewerStage.addEventListener('wheel', function (event) {
+        if (!viewerReady) return;
+        event.preventDefault();
+        var factor = event.deltaY < 0 ? 1.12 : 1 / 1.12;
+        zoomTo(scale * factor, event.clientX, event.clientY);
+      }, { passive: false });
+
+      var pointers = new Map();
+      var dragStart = null;
+      var pinchStart = null;
+
+      function pointerList() {
+        return Array.from(pointers.values());
+      }
+
+      function pointerDistance(a, b) {
+        return Math.hypot(b.x - a.x, b.y - a.y);
+      }
+
+      function pointerMid(a, b) {
+        return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      }
+
+      function startDrag(point) {
+        dragStart = { id: point.id, x: point.x, y: point.y, tx: tx, ty: ty };
+        viewerStage.classList.add('is-dragging');
+      }
+
+      viewerStage.addEventListener('pointerdown', function (event) {
+        if (!viewerReady || event.button !== 0) return;
+        if (event.target === viewerRetry) return;
+        pointers.set(event.pointerId, { id: event.pointerId, x: event.clientX, y: event.clientY });
+        if (viewerStage.setPointerCapture) viewerStage.setPointerCapture(event.pointerId);
+
+        if (pointers.size === 1 && scale > 1.001) {
+          startDrag(pointers.get(event.pointerId));
+        } else if (pointers.size === 2) {
+          dragStart = null;
+          viewerStage.classList.remove('is-dragging');
+          var pair = pointerList();
+          pinchStart = {
+            distance: pointerDistance(pair[0], pair[1]),
+            midpoint: pointerMid(pair[0], pair[1]),
+            scale: scale,
+            tx: tx,
+            ty: ty
+          };
+        }
+        event.preventDefault();
+      }, { passive: false });
+
+      viewerStage.addEventListener('pointermove', function (event) {
+        if (!pointers.has(event.pointerId)) return;
+        pointers.set(event.pointerId, { id: event.pointerId, x: event.clientX, y: event.clientY });
+
+        if (pinchStart && pointers.size >= 2) {
+          var pair = pointerList();
+          var distance = pointerDistance(pair[0], pair[1]);
+          if (pinchStart.distance > 0) {
+            var mid = pointerMid(pair[0], pair[1]);
+            var startRect = viewerStage.getBoundingClientRect();
+            var startX = pinchStart.midpoint.x - (startRect.left + startRect.width / 2);
+            var startY = pinchStart.midpoint.y - (startRect.top + startRect.height / 2);
+            var nowX = mid.x - (startRect.left + startRect.width / 2);
+            var nowY = mid.y - (startRect.top + startRect.height / 2);
+            var localX = (startX - pinchStart.tx) / pinchStart.scale;
+            var localY = (startY - pinchStart.ty) / pinchStart.scale;
+            // Keep the point under the fingers fixed while the scale changes.
+            scale = Math.min(4, Math.max(1, pinchStart.scale * (distance / pinchStart.distance)));
+            tx = nowX - scale * localX;
+            ty = nowY - scale * localY;
+            clampPan();
+            applyTransform();
+          }
+        } else if (dragStart && dragStart.id === event.pointerId) {
+          tx = dragStart.tx + (event.clientX - dragStart.x);
+          ty = dragStart.ty + (event.clientY - dragStart.y);
+          clampPan();
+          applyTransform();
+        }
+        event.preventDefault();
+      }, { passive: false });
+
+      function endPointer(event) {
+        pointers.delete(event.pointerId);
+        if (viewerStage.hasPointerCapture && viewerStage.hasPointerCapture(event.pointerId)) {
+          viewerStage.releasePointerCapture(event.pointerId);
+        }
+        if (pointers.size < 2) pinchStart = null;
+        if (pointers.size === 0) {
+          dragStart = null;
+          viewerStage.classList.remove('is-dragging');
+        } else if (pointers.size === 1 && scale > 1.001) {
+          startDrag(pointerList()[0]);
+        }
+      }
+
+      viewerStage.addEventListener('pointerup', endPointer);
+      viewerStage.addEventListener('pointercancel', endPointer);
+
+      document.addEventListener('keydown', function (event) {
+        if (!viewer.open) return;
+        if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+        var centre = stageCentre();
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          goTo(current - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          goTo(current + 1);
+        } else if (event.key === '+' || event.key === '=') {
+          event.preventDefault();
+          zoomTo(scale + 0.5, centre.x, centre.y);
+        } else if (event.key === '-' || event.key === '_') {
+          event.preventDefault();
+          zoomTo(scale - 0.5, centre.x, centre.y);
+        } else if (event.key === '0') {
+          event.preventDefault();
+          resetZoom();
+        }
+      });
+
+      function openImageTab(url) {
+        var opened = window.open(url, '_blank');
+        if (opened) opened.opener = null;
+        return opened;
+      }
+
+      downloadBtn.addEventListener('click', function () {
+        var month = months[current];
+        if (!month || !month.url) return;
+        downloadBtn.disabled = true;
+        showFeedback('Menyediakan fail ' + month.label + '...');
+        // Cross-origin downloads need a blob; the download attribute alone is ignored.
+        fetch(month.url, { mode: 'cors' })
+          .then(function (response) {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.blob();
+          })
+          .then(function (blob) {
+            var url = URL.createObjectURL(blob);
+            var link = document.createElement('a');
+            link.href = url;
+            link.download = 'kalendar-malaysia-2027-' + month.slug + '.jpg';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            showFeedback('Muat turun bermula: ' + month.name + '.');
+          })
+          .catch(function () {
+            var opened = openImageTab(month.url);
+            showFeedback(opened
+              ? 'Pelayar menyekat muat turun. Gambar dibuka di tab baharu; simpan imej dari tab itu.'
+              : 'Muat turun gagal dan tab baharu disekat. Buka gambar dari senarai bulan, kemudian simpan imej.');
+          })
+          .then(function () {
+            downloadBtn.disabled = false;
+          });
+      });
+
+      function copyImageLink(url) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            showFeedback('Pautan gambar disalin. Tampal di mana-mana untuk kongsi.');
+          }).catch(function () {
+            var opened = openImageTab(url);
+            showFeedback(opened
+              ? 'Salinan automatik disekat. Gambar dibuka di tab baharu; salin pautan dari bar alamat.'
+              : 'Salinan dan tab baharu disekat. Buka gambar dari senarai bulan untuk kongsi pautan.');
+          });
+        } else {
+          var opened = openImageTab(url);
+          showFeedback(opened
+            ? 'Kongsi tidak tersedia. Gambar dibuka di tab baharu; salin pautan dari bar alamat.'
+            : 'Kongsi tidak tersedia dan tab baharu disekat. Buka gambar dari senarai bulan untuk kongsi pautan.');
+        }
+      }
+
+      shareBtn.addEventListener('click', function () {
+        var month = months[current];
+        if (!month || !month.url) return;
+        var data = {
+          title: 'Kalendar Malaysia 2027: ' + month.name,
+          text: 'Kalendar Malaysia 2027 bulan ' + month.name + '.',
+          url: month.url
+        };
+        if (navigator.share) {
+          navigator.share(data).then(function () {
+            showFeedback('Pautan dikongsi.');
+          }).catch(function (error) {
+            if (error && error.name === 'AbortError') return;
+            copyImageLink(month.url);
+          });
+        } else {
+          copyImageLink(month.url);
+        }
+      });
+    })();
   </script>
 </body>
 </html>
