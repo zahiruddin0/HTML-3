@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Renewal Tracker</title>
+  <meta name="description" content="Jejak tarikh renewal SIM, langganan, dan bayaran lain." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="brand-dot"></span>
+          </div>
+          <div>
+            <p class="brand-title">Renewal Tracker</p>
+            <p class="brand-subtitle">Kawalan langganan peribadi</p>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn sidebar-close-btn" type="button" aria-label="Tutup menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigasi">
+        <button class="nav-item is-active" data-view="dashboard" type="button">
+          <span class="nav-icon" aria-hidden="true">▣</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="items" type="button">
+          <span class="nav-icon" aria-hidden="true">☰</span>
+          <span>Semua item</span>
+        </button>
+        <button class="nav-item" data-view="settings" type="button">
+          <span class="nav-icon" aria-hidden="true">⚙</span>
+          <span>Tetapan</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <p class="sidebar-foot-label">Mod simpanan</p>
+        <p id="storageModeLabel" class="sidebar-foot-value">Local (peranti ini)</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuBtn" class="btn btn-ghost menu-btn" type="button" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+            <span>Menu</span>
+          </button>
+          <div>
+            <p class="eyebrow">Ruang kerja peribadi</p>
+            <h1 class="page-title">Jejak renewal</h1>
+            <p class="page-subtitle">Semua tarikh penting di satu tempat. Tak perlu ingat dalam kepala.</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="themeToggle" class="btn btn-ghost" type="button" aria-label="Tukar tema" title="Tukar tema">
+            <span id="themeToggleIcon" aria-hidden="true">◐</span>
+            <span id="themeToggleText">Tema</span>
+          </button>
+          <button id="addItemBtn" class="btn btn-primary" type="button">
+            <span aria-hidden="true">+</span>
+            <span>Tambah item</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="Ringkasan">
+        <article class="summary-card">
+          <p class="summary-label">Overdue</p>
+          <p id="statOverdue" class="summary-value summary-value-danger">0</p>
+          <p class="summary-meta">Perlu tindakan segera</p>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label">Dalam 7 hari</p>
+          <p id="statSoon7" class="summary-value summary-value-warn">0</p>
+          <p class="summary-meta">Hampir sampai</p>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label">Dalam 30 hari</p>
+          <p id="statSoon30" class="summary-value">0</p>
+          <p class="summary-meta">Rancang awal</p>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label">Jumlah aktif</p>
+          <p id="statTotal" class="summary-value">0</p>
+          <p class="summary-meta">Item sedang dijejak</p>
+        </article>
+      </section>
+
+      <section class="panel" id="dashboardPanel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Item renewal</h2>
+            <p class="panel-subtitle">Disusun ikut tarikh paling dekat.</p>
+          </div>
+          <div class="panel-header-meta">
+            <span id="lastSyncLabel" class="muted-text">Belum disegerakkan</span>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <label class="sr-only" for="searchInput">Cari item</label>
+            <input id="searchInput" class="input" type="search" placeholder="Cari nama, nota, kategori..." />
+          </div>
+          <div class="toolbar-filters">
+            <label class="sr-only" for="categoryFilter">Kategori</label>
+            <select id="categoryFilter" class="input input-select">
+              <option value="all">Semua kategori</option>
+            </select>
+            <label class="sr-only" for="statusFilter">Status</label>
+            <select id="statusFilter" class="input input-select">
+              <option value="all">Semua status</option>
+              <option value="overdue">Overdue</option>
+              <option value="soon7">Dalam 7 hari</option>
+              <option value="soon30">Dalam 30 hari</option>
+              <option value="ok">Selamat</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="itemsContainer" class="items-list" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">◌</div>
+          <h3 class="empty-title">Tiada item lagi</h3>
+          <p class="empty-text">Tambah SIM, langganan Google, atau apa-apa bayaran yang perlu di-renew.</p>
+          <button class="btn btn-primary" type="button" id="emptyAddBtn">Tambah item pertama</button>
+        </div>
+      </section>
+
+      <section class="panel" id="settingsPanel" hidden>
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Tetapan</h2>
+            <p class="panel-subtitle">Urus kategori, reminder, sambungan Cloudflare, dan backup.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3 class="settings-card-title">Reminder</h3>
+            <p class="settings-card-desc">Tentukan bila item dianggap “hampir due”.</p>
+            <div class="form-row">
+              <label class="field">
+                <span class="field-label">Amaran awal (hari)</span>
+                <input id="settingReminder30" class="input" type="number" min="1" max="365" />
+              </label>
+              <label class="field">
+                <span class="field-label">Amaran kritikal (hari)</span>
+                <input id="settingReminder7" class="input" type="number" min="1" max="365" />
+              </label>
+            </div>
+            <button id="saveSettingsBtn" class="btn btn-secondary" type="button">Simpan tetapan</button>
+          </div>
+
+          <div class="settings-card">
+            <h3 class="settings-card-title">Kategori</h3>
+            <p class="settings-card-desc">Tambah atau kemas kini kategori ikut keperluan kau.</p>
+            <div class="category-add-row">
+              <label class="sr-only" for="newCategoryName">Nama kategori baru</label>
+              <input id="newCategoryName" class="input" type="text" placeholder="Contoh: Domain, Insurans" />
+              <button id="addCategoryBtn" class="btn btn-secondary" type="button">Tambah</button>
+            </div>
+            <div id="categoryManagerList" class="category-manager-list"></div>
+          </div>
+
+          <div class="settings-card">
+            <h3 class="settings-card-title">Sambungan Cloudflare D1 (API)</h3>
+            <p class="settings-card-desc">Untuk sync merentas device. Biarkan kosong jika nak guna local sahaja.</p>
+            <label class="field">
+              <span class="field-label">API URL (Cloudflare Worker)</span>
+              <input id="settingApiUrl" class="input" type="url" placeholder="https://renewal-tracker-api.nama-kau.workers.dev" />
+            </label>
+            <label class="field">
+              <span class="field-label">API Key (x-api-key)</span>
+              <input id="settingApiKey" class="input" type="password" placeholder="Kunci rahsia kau" />
+            </label>
+            <div class="btn-row">
+              <button id="saveApiBtn" class="btn btn-secondary" type="button">Simpan sambungan</button>
+              <button id="testApiBtn" class="btn btn-ghost" type="button">Uji sambungan</button>
+              <button id="clearApiBtn" class="btn btn-ghost btn-danger-text" type="button">Guna local sahaja</button>
+            </div>
+            <p id="apiStatusText" class="muted-text" aria-live="polite"></p>
+          </div>
+
+          <div class="settings-card">
+            <h3 class="settings-card-title">Backup data</h3>
+            <p class="settings-card-desc">Export/import JSON untuk pindah device atau simpan salinan.</p>
+            <div class="btn-row">
+              <button id="exportBtn" class="btn btn-secondary" type="button">Export JSON</button>
+              <button id="importBtn" class="btn btn-ghost" type="button">Import JSON</button>
+              <input id="importFileInput" type="file" accept="application/json" hidden />
+            </div>
+            <p class="muted-text">Import akan gabung/kemas kini data berdasarkan ID.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Add/Edit Item -->
+  <div id="itemModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Item renewal</p>
+          <h2 id="itemModalTitle" class="modal-title">Tambah item</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="Tutup">✕</button>
+      </div>
+      <form id="itemForm" class="modal-body">
+        <input type="hidden" id="itemId" />
+        <div class="form-grid">
+          <label class="field field-span-2">
+            <span class="field-label">Nama <span class="req">*</span></span>
+            <input id="itemName" class="input" type="text" required placeholder="Contoh: Google One 100GB / SIM Maxis utama" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Kategori</span>
+            <select id="itemCategory" class="input input-select"></select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Kitaran <span class="req">*</span></span>
+            <select id="itemCycleType" class="input input-select">
+              <option value="monthly">Bulanan</option>
+              <option value="yearly" selected>Tahunan</option>
+              <option value="custom">Custom (hari)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Tarikh renew seterusnya <span class="req">*</span></span>
+            <input id="itemDate" class="input" type="date" required />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Masa (optional)</span>
+            <input id="itemTime" class="input" type="time" />
+          </label>
+
+          <label class="field" id="cycleDaysField" hidden>
+            <span class="field-label">Kitaran custom (hari) <span class="req">*</span></span>
+            <input id="itemCycleDays" class="input" type="number" min="1" max="3650" placeholder="Contoh: 90" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Kos (optional)</span>
+            <input id="itemCost" class="input" type="text" placeholder="Contoh: RM 29.90" />
+          </label>
+
+          <label class="field field-span-2">
+            <span class="field-label">Nota (optional)</span>
+            <textarea id="itemNotes" class="input input-textarea" rows="3" placeholder="Contoh: nombor akaun, plan, catatan"></textarea>
+          </label>
+        </div>
+        <p id="itemFormError" class="form-error" aria-live="polite"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal>Batal</button>
+          <button type="submit" class="btn btn-primary" id="saveItemBtn">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
