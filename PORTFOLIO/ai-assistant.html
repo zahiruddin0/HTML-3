@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asisten — Zahiruddin</title>
+  <meta name="description" content="Asisten kecil luar talian untuk soalan tentang portfolio Zahiruddin.">
+  <link rel="icon" href="assets/ZAHIRUDDIN.jpg">
+  <link rel="stylesheet" href="styles-v10.css">
+  <script>
+    (function () {
+      try { var t = localStorage.getItem('z_theme'); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {}
+    })();
+  </script>
+  <script src="shell.js"></script>
+  <noscript><style>#loader{display:none!important}</style></noscript>
+</head>
+<body>
+<script>document.write(Shell.top('asisten'));</script>
+
+<main id="kandungan" class="assistant-page">
+  <div class="chat-wrap">
+    <div class="chat-head">
+      <p class="kicker" style="justify-content:center">ASISTEN ZAHIRUDDIN</p>
+      <h1>Soalan ringkas, <span class="hand">jawapan terus.</span></h1>
+      <p>Tanya tentang kemahiran, karya, pengalaman, reka bentuk atau cara menghubungi.</p>
+    </div>
+
+    <div class="chips" aria-label="Cadangan soalan">
+      <button class="chip" type="button" data-suggest="Apakah kemahiran Zahiruddin?">Kemahiran</button>
+      <button class="chip" type="button" data-suggest="Apa karya yang telah dibina?">Karya</button>
+      <button class="chip" type="button" data-suggest="Boleh cerita pasal eksperimen awak?">Eksperimen</button>
+      <button class="chip" type="button" data-suggest="Apa pendekatan reka bentuknya?">Reka bentuk</button>
+      <button class="chip" type="button" data-suggest="Bagaimana saya boleh menghubunginya?">Hubungi</button>
+    </div>
+
+    <div class="chat-log" id="chat-log" aria-live="polite">
+      <div class="bubble bot">Hello! Ada yang boleh saya bantu?</div>
+    </div>
+
+    <form class="prompt-bar" id="chat-form" onsubmit="return false">
+      <div class="prompt-bar__field">
+        <textarea class="prompt-bar__input" id="chat-input" rows="1" placeholder="Tulis soalan anda…" aria-label="Soalan"></textarea>
+        <button class="prompt-bar__send" id="chat-send" type="button" disabled aria-label="Hantar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </form>
+    <p class="chat-note">Ini asisten luar talian berasaskan peraturan — tiada rangkaian, tiada API, tiada data dihantar.</p>
+    <p style="text-align:center"><button class="btn btn-outline" id="chat-clear" type="button">Kosongkan sembang</button></p>
+  </div>
+</main>
+
+<script>document.write(Shell.bottom());</script>
+</body>
+</html>

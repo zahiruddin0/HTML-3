@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eksperimen — Zahiruddin</title>
+  <meta name="description" content="Portfolio hobi Zahiruddin — eksperimen luar talian, tanpa sijil atau klien.">
+  <link rel="icon" href="assets/ZAHIRUDDIN.jpg">
+  <link rel="stylesheet" href="styles-v10.css">
+  <style>
+    /* 21 karya dipaparkan sebagai grid — tak perlu gulir mendatar. */
+    #experience-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      overflow: visible;
+      scroll-snap-type: none;
+      cursor: default;
+      padding-bottom: 0;
+    }
+    #experience-rail .rail-card { flex: auto; scroll-snap-align: none; }
+    #experience-rail.is-dragging { cursor: default; scroll-behavior: auto; scroll-snap-type: none; user-select: auto; }
+    #experience-rail::-webkit-scrollbar { display: none; }
+    .rail-head--grid .rail-controls { display: none; }
+  </style>
+  <script>
+    (function () {
+      try { var t = localStorage.getItem('z_theme'); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {}
+    })();
+  </script>
+  <script src="shell.js"></script>
+  <noscript><style>#loader{display:none!important}[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+</head>
+<body>
+<script>document.write(Shell.top('pengalaman'));</script>
+
+<main id="kandungan">
+  <section class="section" style="padding-top:clamp(150px,18vw,230px)">
+    <div class="wrap">
+      <p class="kicker" data-reveal>EKSPERIMEN</p>
+      <h1 class="h2" data-reveal>Tempat idea <span class="hand">diletakkan untuk dicuba.</span></h1>
+      <p class="lead" data-reveal>Dari satu laman kecil sampai ke sistem yang perlu dibaca dengan sekilas pandang.</p>
+      <div class="note-card" data-reveal style="margin-top:46px">
+        <span class="big">"Dibuat untuk suka-suka."</span>
+        <p style="color:var(--muted);line-height:1.8">Tiada sijil, tiada pengalaman rasmi, tiada klien. Semua yang ada di sini ialah laman dan perincian yang saya cuba bina, kemudian saya semak semula sampai saya berpuas hati.</p>
+        <p style="margin-top:16px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--gold-deep)">PORTFOLIO HOBI · TANPA KELAYAKAN RASMI · LUAR TALIAN</p>
+      </div>
+      <div class="rail-head rail-head--grid" data-reveal>
+        <p class="kicker" style="margin:0">21 KARYA</p>
+        <div class="rail-controls">
+          <span class="rail-count" id="rail-count" aria-live="polite">01 / 21</span>
+          <button class="rail-btn" id="rail-prev" type="button" aria-label="Lihat karya sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="rail-btn" id="rail-next" type="button" aria-label="Lihat karya seterusnya"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="rail" id="experience-rail" tabindex="0" role="region" aria-label="Senarai laman eksperimen" data-reveal>
+        <article class="rail-card"><span class="when">KALENDAR / 2026</span><h3>CALENDER 2026</h3><p>Laman kalendar Malaysia untuk tahun 2026 — rujukan tarikh yang mudah dibaca.</p></article>
+        <article class="rail-card"><span class="when">RADIO / GELAP</span><h3>RADIO MALAYSIA VERSI GELAP</h3><p>Laman radio Malaysia versi gelap, selesa dilihat lama.</p></article>
+        <article class="rail-card"><span class="when">WAKTU / SOLAT</span><h3>WAKTU SOLAT MALAYSIA 2026</h3><p>Jadual waktu solat Malaysia 2026 untuk rujukan harian.</p></article>
+        <article class="rail-card"><span class="when">ALAT / KATA LALUAN</span><h3>PASSWORD GENERATOR</h3><p>Penjana kata laluan yang menghasilkan kombinasi rawak dengan cepat.</p></article>
+        <article class="rail-card"><span class="when">RADIO / TERANG</span><h3>RADIO MALAYSIA VERSI TERANG</h3><p>Laman radio Malaysia dalam versi terang — sama tujuan, nada yang lebih cerah.</p></article>
+        <article class="rail-card"><span class="when">KIRA / MINYAK</span><h3>MILLAGE MINYAK</h3><p>Laman kiraan penggunaan minyak berdasarkan perjalanan.</p></article>
+        <article class="rail-card"><span class="when">JADUAL / BERBUKA</span><h3>JADUAL BERBUKA PUASA 2026</h3><p>Jadual waktu berbuka puasa 2026 untuk rujukan sepanjang bulan Ramadan.</p></article>
+        <article class="rail-card"><span class="when">ALAT / PASPORT</span><h3>PASSPORT MALAYSIA</h3><p>Alat ringkas berkaitan pasport Malaysia.</p></article>
+        <article class="rail-card"><span class="when">HARI / RAYA</span><h3>HARI RAYA</h3><p>Laman bertema Hari Raya dengan paparan ringkas dan sesuai dikongsi.</p></article>
+        <article class="rail-card"><span class="when">KALENDAR / 2025</span><h3>MALAYSIA CALENDER 2025</h3><p>Laman kalendar Malaysia untuk tahun 2025.</p></article>
+        <article class="rail-card"><span class="when">ALAT / KOD</span><h3>GET CODE</h3><p>Alat ringkas untuk mendapatkan kod dengan pantas.</p></article>
+        <article class="rail-card"><span class="when">KALENDAR / 2022</span><h3>MALAYSIA CALENDER 2022</h3><p>Laman kalendar Malaysia untuk tahun 2022.</p></article>
+        <article class="rail-card"><span class="when">KALENDAR / 2023</span><h3>MALAYSIA CALENDER 2023</h3><p>Laman kalendar Malaysia untuk tahun 2023.</p></article>
+        <article class="rail-card"><span class="when">KIRA / INFLASI</span><h3>PRAMLEE INFLASI</h3><p>Laman kiraan kadar inflasi dan perubahan nilai wang.</p></article>
+        <article class="rail-card"><span class="when">LANAMAN / SS</span><h3>SS WEB</h3><p>Laman web ringkas yang dibina sebagai eksperimen antara muka.</p></article>
+        <article class="rail-card"><span class="when">ALAT / STORY</span><h3>TEMP STORY IG</h3><p>Alat untuk sediakan story Instagram sementara.</p></article>
+        <article class="rail-card"><span class="when">KIRA / WINRATE</span><h3>WINRATE CALCULATOR ML</h3><p>Kalkulator kadar kemenangan untuk Mobile Legends.</p></article>
+        <article class="rail-card"><span class="when">LANAMAN / MULA</span><h3>START PAGE</h3><p>Halaman mula peribadi dengan susunan pautan yang mudah dicapai.</p></article>
+        <article class="rail-card"><span class="when">KALENDAR / 2027</span><h3>MALAYSIA CALENDER 2027</h3><p>Laman kalendar Malaysia untuk tahun 2027.</p></article>
+        <article class="rail-card"><span class="when">LANAMAN / PTA</span><h3>PTA</h3><p>Laman PTA yang dibina sebagai eksperimen antara muka.</p></article>
+        <article class="rail-card"><span class="when">ALAT / CETAK</span><h3>PRINT</h3><p>Laman cetak buku yang dijalankan melalui Cloudflare Workers.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark-section">
+    <div class="wrap">
+      <p class="kicker" data-reveal>CARA SAYA BERCUBA</p>
+      <h2 class="h2" data-reveal>Tiga perkara yang <span class="hand">saya semak dulu.</span></h2>
+      <div class="timeline">
+        <article class="timeline-item" data-reveal><span class="timeline-year">01</span><h3>Rujukan</h3><p>Mulakan dari reka bentuk yang sengaja dibuat, bukan arahan "buat website keren".</p></article>
+        <article class="timeline-item" data-reveal><span class="timeline-year">02</span><h3>State</h3><p>Tekan, hover, loading, berjaya, gagal — semuanya perlu ada bentuk dan makna.</p></article>
+        <article class="timeline-item" data-reveal><span class="timeline-year">03</span><h3>Semakan semula</h3><p>Jika masih kelihatan generik, tangguhkan dan perbaiki sebelum diterbitkan.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="log-bina" aria-labelledby="log-bina-title">
+    <div class="wrap">
+      <p class="kicker" data-reveal>LOG BINA</p>
+      <h2 class="h2" id="log-bina-title" data-reveal>Perkara yang saya <span class="hand">pelajari sambil bina.</span></h2>
+      <p class="lead" data-reveal>Lima catatan dari dalam laman ini — bukan sijil, cuma perkara yang saya jumpa dan saya baiki.</p>
+      <div class="timeline" data-reveal>
+        <article class="timeline-item"><span class="timeline-year">01 / FONT</span><h3>Font yang tak mahu load</h3><p>Fail font asal disekat bila laman dibuka melalui <code>file://</code>. Akhirnya saya masukkan terus fon ke dalam CSS sebagai data URI. Sekarang laman ini tak membuat satu pun request luar.</p></article>
+        <article class="timeline-item"><span class="timeline-year">02 / TEKS</span><h3>Tulisan yang jadi simbol pelik</h3><p>Ada tanda yang keluar sebagai aksara aneh. Saya kesan satu per satu — dash, elipsis, titik tengah, tanda hak cipta, anak panah — kemudian saya baiki. Imbasan terakhir: sifar.</p></article>
+        <article class="timeline-item"><span class="timeline-year">03 / TALI</span><h3>Nama lama yang rupanya dalam gambar</h3><p>Saya cari nama lama dalam teks, tak jumpa. Rupanya ia tertanam dalam piksel imej tali lanyard. Saya render tekstur itu dan guna OCR untuk membacanya, kemudian tukar corak dan bakar semula ke dalam bundle.</p></article>
+        <article class="timeline-item"><span class="timeline-year">04 / KAWALAN</span><h3>Rail yang susah digulir</h3><p>Lima kad pengalaman asalnya cuma boleh discroll. Saya tambah butang ‹ ›, kaunter <code>01 / 05</code>, seret tetikus, sentuhan, dan kekunci ←/→ bila fokus.</p></article>
+        <article class="timeline-item"><span class="timeline-year">05 / NOTA</span><h3>Komentar yang tak boleh dipadam</h3><p>Nota asalnya hanya tersimpan. Saya tambah padam satu dan padam semua, terus dalam <code>localStorage</code>. Tiada data dihantar ke mana-mana — ini memang demo luar talian.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>document.write(Shell.bottom());</script>
+</body>
+</html>

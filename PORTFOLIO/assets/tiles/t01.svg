@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310" width="480" height="310">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17171a"/><stop offset="1" stop-color="#08080a"/>
+    </linearGradient>
+    <pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#f0d010" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="310" fill="url(#g)"/>
+  <rect width="480" height="310" fill="url(#p)"/>
+  <rect x="18" y="18" width="444" height="274" fill="none" stroke="#f0d010" stroke-opacity=".38"/>
+  <text x="40" y="112" fill="#f0d010" font-family="Georgia,serif" font-size="86" font-weight="700">Z</text>
+  <text x="40" y="230" fill="#f4f1e8" font-family="Consolas,monospace" font-size="13" letter-spacing="3">01 / SISTEM KASIR</text>
+  <text x="40" y="258" fill="#8a877d" font-family="Consolas,monospace" font-size="10" letter-spacing="2">ZAHIRUDDIN · 2026</text>
+</svg>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karya — Zahiruddin</title>
+  <meta name="description" content="Karya Zahiruddin: antara muka, sistem visual dan automasi ringan.">
+  <link rel="icon" href="assets/ZAHIRUDDIN.jpg">
+  <link rel="stylesheet" href="styles-v10.css">
+  <script>
+    (function () {
+      try { var t = localStorage.getItem('z_theme'); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {}
+    })();
+  </script>
+  <script src="shell.js"></script>
+  <noscript><style>#loader{display:none!important}[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+</head>
+<body>
+<script>document.write(Shell.top('karya'));</script>
+
+<main id="kandungan">
+  <section class="section" style="padding-top:clamp(150px,18vw,230px)">
+    <div class="wrap">
+      <p class="kicker" data-reveal>KARYA</p>
+      <h1 class="h2" data-reveal>Karya pilihan, <span class="hand">dengan ayat pertama.</span></h1>
+      <p class="lead" data-reveal>21 laman yang saya bina sendiri. Klik mana-mana kad untuk butiran, kemudian guna pautan "Buka laman" untuk melawat laman sebenar.</p>
+      <div class="filter-bar" id="project-filters" data-reveal aria-label="Tapis karya"></div>
+      <div class="project-grid" id="project-grid" data-reveal></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-label="Butiran karya">
+  <button class="modal-close" id="modal-close" type="button" aria-label="Tutup">×</button>
+  <p class="modal-hint">Tab · navigasi <span>/</span> Esc · tutup</p>
+
+  <div class="modal-box" id="modal-body"></div>
+</div>
+
+<script>document.write(Shell.bottom());</script>
+</body>
+</html>
