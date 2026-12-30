@@ -142,6 +142,21 @@ button:disabled{cursor:not-allowed}
 }
 .mercury-nav__brand{font-size:21px;font-weight:600;letter-spacing:-0.01em;color:var(--ink)}
 .mercury-nav__note{font-size:12px;font-weight:400;color:var(--ink-secondary);letter-spacing:-0.01em}
+.mercury-nav__right{display:flex;align-items:center;gap:12px;flex:none;min-width:0}
+.nav-this-month-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:30px;padding:5px 12px;margin:0;
+  border:1px solid color-mix(in srgb, var(--primary) 26%, var(--rule));border-radius:999px;
+  background:var(--surface);color:var(--primary);
+  font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.2;white-space:nowrap;
+  cursor:pointer;flex:none;
+  transition:background-color .2s,border-color .2s,transform .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-this-month-btn:hover{background:var(--primary-tint);border-color:color-mix(in srgb, var(--primary) 45%, var(--rule))}
+.nav-this-month-btn:active{transform:scale(.96)}
+.nav-this-month-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.nav-this-month-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
 
 /* â”€â”€ Page / masthead â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .page{max-width:1120px;margin:0 auto;padding:0 var(--page-pad) 64px}
@@ -188,21 +203,10 @@ html[data-theme="malam"] .icon-sun{display:block}
 }
 .month-index{position:sticky;top:72px}
 .index-label{
-  margin:0 0 10px;
+  margin:0 0 14px;
   font-size:12px;font-weight:600;letter-spacing:-0.01em;
   color:var(--ink-secondary);text-transform:uppercase;
 }
-.this-month-item{margin:0 0 8px}
-.this-month-btn{
-  display:flex;align-items:center;gap:8px;width:100%;
-  margin:0;padding:8px 10px;
-  border:1px solid var(--rule);border-radius:10px;
-  background:var(--surface);color:var(--primary);
-  font-family:inherit;font-size:13px;font-weight:600;line-height:1.3;text-align:left;
-  cursor:pointer;transition:background-color .2s,color .2s,border-color .2s;
-}
-.this-month-btn:hover{background:var(--primary-tint);border-color:color-mix(in srgb, var(--primary) 32%, transparent)}
-.this-month-dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
 .index-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .index-link{
   display:flex;align-items:center;gap:12px;
@@ -377,12 +381,6 @@ html[data-theme="malam"] .plate.is-error .plate-status{color:#ff8a80}
     border-bottom:1px solid var(--rule);
   }
   .index-label{display:none}
-  .this-month-item{margin:0 4px 0 0;position:sticky;left:0;z-index:3}
-  .this-month-btn{
-    width:auto;min-height:36px;padding:8px 12px;gap:6px;
-    border-radius:999px;font-size:13px;white-space:nowrap;background:var(--surface);
-    box-shadow:6px 0 8px -4px rgba(0,0,0,.12);
-  }
   .index-list{
     display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;
     overflow-x:auto;overflow-y:hidden;padding:2px 2px 6px;
@@ -401,9 +399,12 @@ html[data-theme="malam"] .plate.is-error .plate-status{color:#ff8a80}
 @media (max-width:640px){
   body{font-size:16px}
   .page{padding:0 10px calc(32px + env(safe-area-inset-bottom))}
-  .mercury-nav{min-height:44px;padding:0 10px}
-  .mercury-nav__brand{font-size:16px}
+  .mercury-nav{min-height:44px;padding:0 10px;gap:10px}
+  .mercury-nav__brand{font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mercury-nav__note{display:none}
+  .mercury-nav__right{gap:8px}
+  .nav-this-month-btn{min-height:28px;padding:4px 10px;font-size:12px;gap:5px}
+  .nav-this-month-dot{width:5px;height:5px}
   .masthead{padding:24px 6px 18px;text-align:center}
   .masthead-meta{justify-content:center;gap:8px;margin-bottom:12px}
   .kicker{font-size:12px}
@@ -413,7 +414,6 @@ html[data-theme="malam"] .plate.is-error .plate-status{color:#ff8a80}
   .layout{display:block;padding-top:14px;border-top:1px solid var(--rule)}
   .month-index{top:44px;margin:0 -10px 14px;padding:8px 10px}
   .index-list{gap:6px;padding:0}
-  .this-month-btn{min-height:32px;padding:6px 11px;font-size:12px}
   .index-link{min-height:32px;padding:6px 11px;font-size:12px}
   .index-num{font-size:10px}
   .plate{scroll-margin-top:130px;border-radius:16px}
@@ -470,7 +470,10 @@ html[data-theme="malam"] .plate.is-error .plate-status{color:#ff8a80}
   <a class="skip-link" href="#utama">Lompat ke kalendar</a>
   <div class="mercury-nav">
     <span class="mercury-nav__brand">Kalendar Malaysia 2027</span>
-    <span class="mercury-nav__note">Malaysia</span>
+    <div class="mercury-nav__right">
+      <span class="mercury-nav__note">Malaysia</span>
+      <button type="button" class="nav-this-month-btn" id="thisMonthBtn" aria-label="Pergi ke bulan semasa"><span class="nav-this-month-dot" aria-hidden="true"></span><span>Bulan ini</span></button>
+    </div>
   </div>
 
   <div class="page">
@@ -496,7 +499,6 @@ html[data-theme="malam"] .plate.is-error .plate-status{color:#ff8a80}
       <nav class="month-index" aria-label="Senarai bulan 2027">
         <p class="index-label">Bulan</p>
         <ol class="index-list">
-          <li class="this-month-item"><button type="button" class="this-month-btn" id="thisMonthBtn" aria-label="Pergi ke bulan semasa"><span class="this-month-dot" aria-hidden="true"></span><span>Bulan ini</span></button></li>
           <li><a class="index-link" href="#jan" data-target="jan" aria-current="location"><span class="index-num">01</span><span>Januari</span></a></li>
           <li><a class="index-link" href="#feb" data-target="feb"><span class="index-num">02</span><span>Februari</span></a></li>
           <li><a class="index-link" href="#mac" data-target="mac"><span class="index-num">03</span><span>Mac</span></a></li>
@@ -1065,16 +1067,29 @@ html[data-theme="malam"] .plate.is-error .plate-status{color:#ff8a80}
         });
       });
 
-      // ---- Auto ke bulan semasa (V6) ----
+      // ---- Auto ke bulan semasa (V6: animasi Bulan 1 -> Bulan semasa) ----
       var MONTH_IDS = ['jan', 'feb', 'mac', 'apr', 'mei', 'jun', 'jul', 'ogo', 'sep', 'okt', 'nov', 'dis'];
       var thisMonthBtn = document.getElementById('thisMonthBtn');
-      var autoJumpDone = false;
       var userInteracted = false;
+      var introTimer = 0;
+      var introRaf = 0;
+      var introStarted = false;
+      var introFinished = false;
 
-      function markUserInteracted() { userInteracted = true; }
+      function cancelIntro() {
+        if (introTimer) { window.clearTimeout(introTimer); introTimer = 0; }
+        if (introRaf) { window.cancelAnimationFrame(introRaf); introRaf = 0; }
+      }
+
+      function markUserInteracted() {
+        userInteracted = true;
+        cancelIntro();
+        releaseActiveLock();
+      }
       window.addEventListener('wheel', markUserInteracted, { passive: true });
       window.addEventListener('touchstart', markUserInteracted, { passive: true });
       window.addEventListener('pointerdown', markUserInteracted, { passive: true });
+      window.addEventListener('keydown', markUserInteracted, { passive: true });
 
       function currentMonthInfo() {
         var now = new Date();
@@ -1110,6 +1125,36 @@ html[data-theme="malam"] .plate.is-error .plate-status{color:#ff8a80}
         }
       }
 
+      function animateScrollTo(targetY, durationMs, onDone) {
+        cancelIntro();
+        var startY = window.scrollY;
+        var distance = targetY - startY;
+        if (Math.abs(distance) < 2 || reduceMotion.matches || durationMs <= 0) {
+          if (smoothEngine) smoothEngine.scrollTo(targetY, { immediate: true });
+          else window.scrollTo(0, targetY);
+          if (onDone) onDone();
+          return;
+        }
+        var startTime = null;
+        function step(now) {
+          if (userInteracted) { introRaf = 0; return; }
+          if (startTime === null) startTime = now;
+          var t = Math.min(1, (now - startTime) / durationMs);
+          // easeInOutCubic: perlahan di permulaan & penghujung, laju di tengah
+          var eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          var y = startY + distance * eased;
+          if (smoothEngine) smoothEngine.scrollTo(y, { immediate: true });
+          else window.scrollTo(0, y);
+          if (t < 1) {
+            introRaf = window.requestAnimationFrame(step);
+          } else {
+            introRaf = 0;
+            if (onDone) onDone();
+          }
+        }
+        introRaf = window.requestAnimationFrame(step);
+      }
+
       function syncThisMonthButton() {
         if (!thisMonthBtn) return;
         var info = currentMonthInfo();
@@ -1120,45 +1165,85 @@ html[data-theme="malam"] .plate.is-error .plate-status{color:#ff8a80}
 
       if (thisMonthBtn) {
         thisMonthBtn.addEventListener('click', function () {
+          userInteracted = true;
+          cancelIntro();
+          introFinished = true;
           var info = currentMonthInfo();
           goToMonthId(info.id, { hash: true });
           thisMonthBtn.setAttribute('aria-label', 'Pergi ke bulan semasa: ' + info.label);
         });
       }
 
-      function landOnCurrentMonth() {
-        var info = currentMonthInfo();
-        goToMonthId(info.id, { immediate: true });
-      }
-
-      // Bila buka halaman baharu / muat semula (termasuk PWA app standalone): terus ke bulan semasa.
-      // Langkau bila kembali melalui Back/Forward atau bfcache supaya posisi bacaan kekal.
+      // Bila buka baharu / muat semula (browser & PWA standalone): mula di Bulan 1 (Januari),
+      // berhenti sekejap, kemudian auto-skrol beranimasi ke bulan semasa.
+      // Langkau animasi bila kembali melalui Back/Forward atau bfcache supaya posisi bacaan kekal.
       var navEntry = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
       var isBackForward = (navEntry && navEntry.type === 'back_forward') ||
         (performance.navigation && performance.navigation.type === 2);
 
+      function clearHashSilently() {
+        if (!location.hash) return;
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (error) {}
+      }
+
       if (!isBackForward && plates.length) {
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-        autoJumpDone = true;
-        landOnCurrentMonth();
+        clearHashSilently();
+
+        var firstPlate = document.getElementById('jan') || plates[0];
+
+        function parkAtFirstMonth() {
+          releaseActiveLock();
+          var janTop = targetScrollTop(firstPlate);
+          if (smoothEngine) smoothEngine.scrollTo(janTop, { immediate: true });
+          else window.scrollTo(0, janTop);
+          lockActive(firstPlate.id, janTop);
+        }
+
+        function beginGlideToCurrentMonth() {
+          introTimer = 0;
+          if (userInteracted) return;
+          introStarted = true;
+          releaseActiveLock();
+
+          var info = currentMonthInfo();
+          var target = document.getElementById(info.id) || plates[info.index];
+
+          // Bulan semasa = Januari atau pengguna pilih kurangkan gerakan: terus tanpa gelung panjang.
+          if (!target || info.index === 0 || reduceMotion.matches) {
+            goToMonthId(info.id, { immediate: true });
+            introFinished = true;
+            return;
+          }
+
+          var targetY = targetScrollTop(target);
+          animateScrollTo(targetY, 1800, function () {
+            introFinished = true;
+            lockActive(info.id, targetY);
+          });
+        }
+
+        parkAtFirstMonth();
+        introTimer = window.setTimeout(beginGlideToCurrentMonth, 600);
+
         window.addEventListener('load', function () {
           syncThisMonthButton();
-          if (location.hash) {
-            try { history.replaceState(null, '', location.pathname + location.search); } catch (error) {}
-          }
-          if (userInteracted) return;
-          var info = currentMonthInfo();
-          var target = document.getElementById(info.id);
-          if (!target) return;
-          var expected = targetScrollTop(target);
-          if (Math.abs(window.scrollY - expected) > 4) landOnCurrentMonth();
+          clearHashSilently();
+          if (userInteracted || introStarted || introFinished) return;
+          // Pastikan masih di Januari sebelum animasi bermula (jika pelayar cuba pulihkan skrol).
+          var janTop = targetScrollTop(firstPlate);
+          if (Math.abs(window.scrollY - janTop) > 4) parkAtFirstMonth();
         }, { once: true });
       } else {
-        autoJumpDone = true;
+        introFinished = true;
       }
 
       window.addEventListener('pageshow', function (event) {
-        if (event.persisted) autoJumpDone = true;
+        if (event.persisted) {
+          cancelIntro();
+          introFinished = true;
+          releaseActiveLock();
+        }
       });
       // ---- Tamat auto ke bulan semasa ----
 
