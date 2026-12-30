@@ -1,5 +1,5 @@
 /* Service Worker untuk PWA Dokumen PTA */
-const CACHE_NAME = 'pta-v3-apple-v2';
+const CACHE_NAME = 'pta-v3-apple-v3';
 const APP_SHELL = [
   './',
   './index.html',
