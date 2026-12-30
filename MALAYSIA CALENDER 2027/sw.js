@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kalendar-2027-apple-v2';
+const CACHE_NAME = 'kalendar-2027-apple-v6';
 const PRECACHE = [
   './',
   './index.html',
