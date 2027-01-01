@@ -1,4 +1,4 @@
-const CACHE_NAME = 'waktu-solat-2027-oura-v3';
+const CACHE_NAME = 'waktu-solat-2027-oura-v4';
 const CACHE_PREFIX = 'waktu-solat-2027-oura-v';
 const PRECACHE = [
   './',
@@ -97,6 +97,22 @@ function networkFirstNavigation(request) {
     .catch(fallback);
 }
 
+// Manifest PWA: network-first supaya perubahan display/ikon terus diambil semasa install.
+function networkFirstManifest(request) {
+  return fetch(request)
+    .then(async (response) => {
+      if (response && response.status === 200) {
+        try {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        } catch (err) {}
+      }
+      return response;
+    })
+    .catch(() => caches.match(request, { ignoreSearch: true })
+      .then((cached) => cached || Response.error()));
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -108,6 +124,10 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin === self.location.origin) {
+    if (url.pathname.endsWith('/manifest.json')) {
+      event.respondWith(networkFirstManifest(request));
+      return;
+    }
     event.respondWith(staleWhileRevalidate(event, request));
     return;
   }
