@@ -2,9 +2,39 @@
 <html lang="ms" data-theme="">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kalkulator Harga Print</title>
-<link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/zahiruddin0/HTML-2/refs/heads/main/PROFILE%20ZAHIRUDDIN/ZAHIRUDDIN.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalkulator Harga Print — Kira Harga Cetakan</title>
+<meta name="description" content="Kalkulator harga cetakan hitam putih &amp; berwarna — kira jumlah kos print dengan pantas, tanpa perlu aplikasi.">
+<link rel="canonical" href="https://print-harga.vercel.app/">
+
+<!-- Open Graph (WhatsApp / Facebook / Telegram / LinkedIn) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kalkulator Harga Print">
+<meta property="og:title" content="Kalkulator Harga Print — Kira Harga Cetakan">
+<meta property="og:description" content="Kalkulator harga cetakan hitam putih &amp; berwarna — kira jumlah kos print dengan pantas, tanpa perlu aplikasi.">
+<meta property="og:url" content="https://print-harga.vercel.app/">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:image" content="https://print-harga.vercel.app/og-image.jpg">
+<meta property="og:image:secure_url" content="https://print-harga.vercel.app/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kalkulator Harga Print — resit cetakan RM di atas latar gradien biru-ungu">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kalkulator Harga Print — Kira Harga Cetakan">
+<meta name="twitter:description" content="Kalkulator harga cetakan hitam putih &amp; berwarna — kira jumlah kos print dengan pantas, tanpa perlu aplikasi.">
+<meta name="twitter:image" content="https://print-harga.vercel.app/og-image.jpg">
+
+<meta name="theme-color" content="#eef1f6" id="themeColorMeta">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Harga Print">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <script>
 try{
   var pt = localStorage.getItem('pp-theme');
@@ -12,6 +42,8 @@ try{
     pt = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   document.documentElement.setAttribute('data-theme', pt);
+  var tcMeta = document.getElementById('themeColorMeta');
+  if(tcMeta){ tcMeta.setAttribute('content', pt === 'dark' ? '#0f172a' : '#eef1f6'); }
 }catch(e){}
 </script>
 <style>
@@ -53,12 +85,15 @@ html[data-theme="dark"]{
   --shadow:0 6px 24px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scrollbar-gutter:stable}
+@supports not (scrollbar-gutter:stable){html{overflow-y:scroll}}
 body{
   font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
   min-height:100vh;
-  padding:16px;
+  min-height:100dvh;
+  padding: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -73,6 +108,8 @@ body{
 }
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.brand-fallback{width:42px;height:42px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:800;font-size:15px;letter-spacing:.5px;border:2px solid var(--accent)}
+.brand-fallback[hidden]{display:none}
 .brand h1{font-size:17px;font-weight:700}
 .brand p{font-size:12px;color:var(--muted)}
 .theme-btn{
@@ -95,11 +132,16 @@ body{
   margin-bottom:16px;
 }
 .field{margin-bottom:16px}
-.field label{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px}
-.price-tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.label-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;margin-bottom:8px}
+.label-row label{font-size:14px;font-weight:600}
+.price-tag{font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:none;font-family:inherit;line-height:1.2;display:inline-flex;align-items:center}
+button.price-tag{cursor:pointer;touch-action:manipulation;transition:transform .1s,filter .2s}
+button.price-tag:active{transform:scale(.95)}
+button.price-tag:hover{filter:brightness(1.05)}
+button.price-tag::after{content:'\270E\FE0E';font-size:11px;opacity:.75;margin-left:5px}
 .tag-bw{background:var(--bw-soft);color:var(--bw)}
 .tag-color{background:var(--color-soft);color:var(--color)}
-.input-row{display:flex;gap:10px}
+.input-row{display:flex;gap:12px}
 .input-row input{
   flex:1;
   min-width:0;
@@ -116,25 +158,35 @@ body{
 }
 .input-row input:focus{border-color:var(--accent)}
 .plus-btn{
-  width:52px;
-  font-size:24px;
+  width:60px;
+  min-height:56px;
+  font-size:28px;
+  line-height:1;
   font-weight:700;
   border:none;
   border-radius:12px;
   background:var(--accent);
   color:#fff;
   cursor:pointer;
+  touch-action:manipulation;
+  -webkit-user-select:none;
+  user-select:none;
   transition:filter .2s,transform .1s;
 }
 .minus-btn{
-  width:52px;
-  font-size:24px;
+  width:60px;
+  min-height:56px;
+  font-size:28px;
+  line-height:1;
   font-weight:700;
   border:2px solid var(--border);
   border-radius:12px;
   background:var(--card);
   color:var(--text);
   cursor:pointer;
+  touch-action:manipulation;
+  -webkit-user-select:none;
+  user-select:none;
   transition:filter .2s,transform .1s;
 }
 .plus-btn:active,.minus-btn:active{transform:scale(.94)}
@@ -189,7 +241,7 @@ body{
 .toast{
   position:fixed;
   left:50%;
-  bottom:24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
   transform:translate(-50%,120px);
   background:#111827;
   color:#fff;
@@ -200,9 +252,76 @@ body{
   box-shadow:0 6px 20px rgba(0,0,0,.3);
   opacity:0;
   transition:transform .3s,opacity .3s;
-  z-index:99;
+  z-index:300;
 }
 .toast.show{transform:translate(-50%,0);opacity:1}
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  background:rgba(15,23,42,.55);
+  -webkit-backdrop-filter:blur(2px);
+  backdrop-filter:blur(2px);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .2s,visibility 0s linear .2s;
+}
+.modal.show{opacity:1;visibility:visible;transition:opacity .2s,visibility 0s}
+.modal-sheet{
+  width:100%;
+  max-width:400px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:0 18px 50px rgba(0,0,0,.35);
+  padding:18px;
+  transform:translateY(14px) scale(.98);
+  transition:transform .22s ease;
+}
+.modal-sheet:focus{outline:none}
+.modal.show .modal-sheet{transform:none}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.modal-head h2{font-size:17px;font-weight:700}
+.modal-close{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text);
+  font-size:20px;
+  line-height:1;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:inherit;
+  touch-action:manipulation;
+}
+.modal-close:active{transform:scale(.94)}
+.modal-hint{font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.4}
+.price-input{
+  width:100%;
+  font-size:20px;
+  font-weight:700;
+  text-align:center;
+  padding:12px;
+  border:2px solid var(--border);
+  border-radius:12px;
+  background:var(--bg);
+  color:var(--text);
+  outline:none;
+  transition:border-color .2s;
+}
+.price-input:focus{border-color:var(--accent)}
+.modal .field{margin-bottom:14px}
+.modal-error{display:none;font-size:12px;color:var(--danger);font-weight:600;margin-top:-4px;margin-bottom:10px}
+.modal-error.show{display:block}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 #loader{
   position:fixed;
   inset:0;
@@ -249,16 +368,51 @@ body{
 .loader-dots span:nth-child(2){animation-delay:.15s}
 .loader-dots span:nth-child(3){animation-delay:.3s}
 @keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-10px);opacity:1}}
+/* --- Modul Kira --- */
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:5px;margin-bottom:16px;box-shadow:var(--shadow)}
+.tab{flex:1;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:14px;font-weight:700;padding:11px 8px;border-radius:10px;cursor:pointer;touch-action:manipulation;transition:background .2s,color .2s,transform .1s}
+.tab:active{transform:scale(.97)}
+.tab.active{background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.view[hidden]{display:none}
+.debt-box{display:block;margin-top:0}
+.debt-box .amt{font-size:32px}
+.field-label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.debt-field{margin-top:16px;margin-bottom:6px}
+.debt-add-btn{width:60px;min-height:56px;font-size:28px;line-height:1;font-weight:700;border:none;border-radius:12px;background:var(--accent);color:#fff;font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:filter .2s,transform .1s}
+.debt-add-btn:active{transform:scale(.94)}
+.debt-add-btn:hover{filter:brightness(1.08)}
+.debt-section{margin-top:10px;padding-top:14px;border-top:1px solid var(--border)}
+.debt-list-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.debt-list-title{font-size:14px;font-weight:700}
+.link-btn{border:none;background:none;color:var(--accent);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:4px 6px;border-radius:8px;touch-action:manipulation}
+.link-btn:active{transform:scale(.96)}
+.debt-empty{font-size:13px;color:var(--muted);text-align:center;line-height:1.5;padding:2px 4px 0}
+.debt-empty strong{color:var(--accent)}
+.debt-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:0}
+.debt-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--border)}
+.debt-item-main{flex:1;min-width:0}
+.debt-item-note{font-size:15px;font-weight:700;word-break:break-word}
+.debt-item-amt{font-size:15px;font-weight:800;white-space:nowrap;color:var(--accent)}
+.debt-del{width:32px;height:32px;flex:0 0 auto;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:18px;line-height:1;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation;transition:transform .1s,color .2s}
+.debt-del:hover{color:var(--danger)}
+.debt-del:active{transform:scale(.92)}
+.debt-copy{width:100%;margin-top:14px}
+.debt-list[hidden],.debt-empty[hidden],.link-btn[hidden]{display:none}
 @media (max-width:420px){
-  body{padding:10px}
+  body{padding: calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
   .card{padding:14px}
   .actions{grid-template-columns:1fr}
-  .plus-btn{width:48px}
+  .input-row{gap:10px}
+  .plus-btn,.minus-btn{width:56px;min-height:56px}
+  .debt-add-btn{width:56px;min-height:56px}
+  .modal{align-items:flex-end;padding: calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+  .tab{font-size:13px;padding:10px 6px}
 }
 </style>
 </head>
 <body>
-<div id="loader">
+<div id="loader" class="hidden">
   <div class="loader-ring"></div>
   <div class="loader-brand">Harga Print</div>
   <div class="loader-dots"><span></span><span></span><span></span></div>
@@ -266,18 +420,28 @@ body{
 <div class="wrap">
   <div class="topbar">
     <div class="brand">
-      <img src="https://raw.githubusercontent.com/zahiruddin0/HTML-2/refs/heads/main/PROFILE%20ZAHIRUDDIN/ZAHIRUDDIN.jpg" alt="logo">
+      <img src="./logo.jpg" alt="Logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+      <span class="brand-fallback" hidden aria-hidden="true">HP</span>
       <div>
         <h1>Kalkulator Harga Print</h1>
-        <p>Hitam putih RM0.30 &middot; Warna RM0.50</p>
+        <p id="subtitle">Hitam putih RM0.30 &middot; Warna RM0.50</p>
       </div>
     </div>
     <button class="theme-btn" id="themeBtn" type="button">Tukar ke Gelap</button>
   </div>
 
+  <div class="tabs" role="tablist" aria-label="Mod">
+    <button class="tab active" id="tabCalc" type="button" role="tab" aria-selected="true" aria-controls="viewCalc">Kalkulator</button>
+    <button class="tab" id="tabDebt" type="button" role="tab" aria-selected="false" aria-controls="viewDebt">Kira</button>
+  </div>
+
+  <div class="view" id="viewCalc" role="tabpanel" aria-labelledby="tabCalc">
   <div class="card">
     <div class="field">
-      <label for="bw"><span>Hitam Putih</span><span class="price-tag tag-bw">30 sen / helai</span></label>
+      <div class="label-row">
+        <label for="bw">Hitam Putih</label>
+        <button class="price-tag tag-bw" id="priceBwBtn" type="button" aria-label="Ubah harga hitam putih">30 sen / helai</button>
+      </div>
       <div class="input-row">
         <input id="bw" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="0" aria-label="Bilangan helaian hitam putih">
         <button class="minus-btn" type="button" data-target="bw" data-step="-1" aria-label="Tolak satu helaian hitam putih">&minus;</button>
@@ -285,7 +449,10 @@ body{
       </div>
     </div>
     <div class="field">
-      <label for="color"><span>Berwarna</span><span class="price-tag tag-color">50 sen / helai</span></label>
+      <div class="label-row">
+        <label for="color">Berwarna</label>
+        <button class="price-tag tag-color" id="priceColorBtn" type="button" aria-label="Ubah harga berwarna">50 sen / helai</button>
+      </div>
       <div class="input-row">
         <input id="color" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="0" aria-label="Bilangan helaian berwarna">
         <button class="minus-btn" type="button" data-target="color" data-step="-1" aria-label="Tolak satu helaian berwarna">&minus;</button>
@@ -316,14 +483,101 @@ body{
       <button class="btn btn-primary" id="copyBtn" type="button">Salin Ringkasan</button>
       <button class="btn btn-soft" id="resetBtn" type="button">Reset</button>
     </div>
-    <p class="summary-note">Tekan "Salin Ringkasan" untuk terus hantar harga ke WhatsApp / nota.</p>
+    <p class="summary-note">Tekan tag harga untuk ubah kadar.<br>Tekan "Salin Ringkasan" untuk hantar ke WhatsApp / nota.</p>
+  </div>
+  </div>
+
+  <div class="view" id="viewDebt" role="tabpanel" aria-labelledby="tabDebt" hidden>
+    <div class="card">
+      <div class="total-box debt-box">
+        <div>
+          <div class="lbl">JUMLAH</div>
+          <div class="amt" id="debtBalance">RM0.00</div>
+          <div class="sub" id="debtSub">Belum ada kiraan</div>
+        </div>
+      </div>
+
+      <div class="field debt-field">
+        <label class="field-label" for="debtAmount">Amaun (RM)</label>
+        <div class="input-row">
+          <input id="debtAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Amaun dalam ringgit">
+          <button class="debt-add-btn" id="debtAddBtn" type="button" aria-label="Tambah amaun">+</button>
+        </div>
+      </div>
+      <p class="modal-error" id="debtError"></p>
+
+      <div class="debt-section">
+        <div class="debt-list-head">
+          <span class="debt-list-title">Kiraan Semasa</span>
+          <button class="link-btn" id="debtClearBtn" type="button" hidden>Kosongkan</button>
+        </div>
+        <p class="debt-empty" id="debtEmpty">Belum ada kiraan.<br>Taip amaun di atas, kemudian tekan <strong>+</strong> atau Enter.</p>
+        <ul class="debt-list" id="debtList" hidden></ul>
+      </div>
+
+      <button class="btn btn-primary debt-copy" id="debtCopyBtn" type="button" disabled>Salin Ringkasan</button>
+      <p class="summary-note">Taip amaun &rarr; tekan + (atau Enter). Ulang untuk amaun seterusnya.<br>Kiraan sesi ini sahaja (tidak disimpan).</p>
+    </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
+  <div class="modal" id="priceModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="priceModalTitle" tabindex="-1">
+      <div class="modal-head">
+        <h2 id="priceModalTitle">Tetapan Harga</h2>
+        <button class="modal-close" id="priceClose" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <p class="modal-hint">Masukkan harga per helai dalam sen. Contoh: 30 = RM0.30</p>
+      <div class="field">
+        <div class="label-row">
+          <label for="priceBwInput">Hitam Putih (sen / helai)</label>
+          <span class="price-tag tag-bw" id="previewBw">RM0.30</span>
+        </div>
+        <input class="price-input" id="priceBwInput" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="30" aria-label="Harga hitam putih dalam sen">
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <label for="priceColorInput">Berwarna (sen / helai)</label>
+          <span class="price-tag tag-color" id="previewColor">RM0.50</span>
+        </div>
+        <input class="price-input" id="priceColorInput" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="50" aria-label="Harga berwarna dalam sen">
+      </div>
+      <p class="modal-error" id="priceError"></p>
+      <div class="modal-actions">
+        <button class="btn btn-soft" id="priceDefaultBtn" type="button">Reset Asal</button>
+        <button class="btn btn-primary" id="priceSaveBtn" type="button">Simpan</button>
+      </div>
+    </div>
+  </div>
+
 <script>
 function clamp(field){ return field.value === '' ? 0 : Math.min(9999, Math.max(0, parseInt(field.value,10) || 0)); }
-function fmt(n){ return 'RM' + n.toFixed(2); }
+function fmtSen(sen){ return 'RM' + (sen / 100).toFixed(2); }
+function priceText(sen){ return sen < 100 ? sen + ' sen' : fmtSen(sen); }
+
+var DEFAULT_PRICE = { bw: 30, color: 50 };
+function sanitizePrice(v, fallback){
+  var n = parseInt(v, 10);
+  if(!isFinite(n) || n < 0 || n > 9999) return fallback;
+  return n;
+}
+function loadPrices(){
+  try{
+    var raw = JSON.parse(localStorage.getItem('pp-prices') || 'null');
+    if(raw && typeof raw === 'object'){
+      return {
+        bw: sanitizePrice(raw.bw, DEFAULT_PRICE.bw),
+        color: sanitizePrice(raw.color, DEFAULT_PRICE.color)
+      };
+    }
+  }catch(e){}
+  return { bw: DEFAULT_PRICE.bw, color: DEFAULT_PRICE.color };
+}
+function savePrices(){
+  try{ localStorage.setItem('pp-prices', JSON.stringify(price)); }catch(e){}
+}
+var price = loadPrices();
 
 var bwEl = document.getElementById('bw');
 var colorEl = document.getElementById('color');
@@ -339,16 +593,16 @@ var resetBtn = document.getElementById('resetBtn');
 function update(){
   var bw = clamp(bwEl);
   var color = clamp(colorEl);
-  var bwAmt = bw * 0.30;
-  var colorAmt = color * 0.50;
+  var bwAmt = bw * price.bw;
+  var colorAmt = color * price.color;
   var total = bwAmt + colorAmt;
   document.getElementById('rowBw').style.display = bw > 0 ? 'flex' : 'none';
   document.getElementById('rowColor').style.display = color > 0 ? 'flex' : 'none';
-  descBw.textContent = 'Hitam Putih: ' + bw + ' helai x 30 sen';
-  amtBw.textContent = fmt(bwAmt);
-  descColor.textContent = 'Berwarna: ' + color + ' helai x 50 sen';
-  amtColor.textContent = fmt(colorAmt);
-  totalEl.textContent = fmt(total);
+  descBw.textContent = 'Hitam Putih: ' + bw + ' helai x ' + priceText(price.bw);
+  amtBw.textContent = fmtSen(bwAmt);
+  descColor.textContent = 'Berwarna: ' + color + ' helai x ' + priceText(price.color);
+  amtColor.textContent = fmtSen(colorAmt);
+  totalEl.textContent = fmtSen(total);
   var parts = [];
   if(bw>0) parts.push(bw+' b/w');
   if(color>0) parts.push(color+' warna');
@@ -386,14 +640,14 @@ function buildSummary(){
   var bw = clamp(bwEl);
   var color = clamp(colorEl);
   var now = new Date();
-  var bwAmt = bw * 0.30;
-  var colorAmt = color * 0.50;
+  var bwAmt = bw * price.bw;
+  var colorAmt = color * price.color;
   var total = bwAmt + colorAmt;
   var lines = [];
-  lines.push('Harga Print - ' + now.toLocaleDateString('ms-MY') + ' ' + now.toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'}));
-  if(bw > 0) lines.push('Hitam Putih: ' + bw + ' helai x 30 sen = ' + fmt(bwAmt));
-  if(color > 0) lines.push('Berwarna: ' + color + ' helai x 50 sen = ' + fmt(colorAmt));
-  lines.push('Jumlah: ' + fmt(total));
+  lines.push('Harga Print - ' + now.toLocaleDateString('ms-MY') + ' ' + now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true}).replace(/[\u202f\u00a0]/g,' '));
+  if(bw > 0) lines.push('Hitam Putih: ' + bw + ' helai x ' + priceText(price.bw) + ' = ' + fmtSen(bwAmt));
+  if(color > 0) lines.push('Berwarna: ' + color + ' helai x ' + priceText(price.color) + ' = ' + fmtSen(colorAmt));
+  lines.push('Jumlah: ' + fmtSen(total));
   return lines.join('\n');
 }
 
@@ -437,11 +691,123 @@ resetBtn.addEventListener('click', function(){
   update();
 });
 
+var priceModal = document.getElementById('priceModal');
+var priceSheet = priceModal.querySelector('.modal-sheet');
+var priceBwInput = document.getElementById('priceBwInput');
+var priceColorInput = document.getElementById('priceColorInput');
+var previewBw = document.getElementById('previewBw');
+var previewColor = document.getElementById('previewColor');
+var priceError = document.getElementById('priceError');
+var priceSaveBtn = document.getElementById('priceSaveBtn');
+var priceBwBtn = document.getElementById('priceBwBtn');
+var priceColorBtn = document.getElementById('priceColorBtn');
+var subtitleEl = document.getElementById('subtitle');
+var lastPriceTrigger = null;
+
+function renderPrices(){
+  subtitleEl.textContent = 'Hitam putih ' + fmtSen(price.bw) + ' \u00b7 Warna ' + fmtSen(price.color);
+  priceBwBtn.textContent = priceText(price.bw) + ' / helai';
+  priceColorBtn.textContent = priceText(price.color) + ' / helai';
+  priceBwBtn.setAttribute('aria-label', 'Ubah harga hitam putih, sekarang ' + priceText(price.bw) + ' per helai');
+  priceColorBtn.setAttribute('aria-label', 'Ubah harga berwarna, sekarang ' + priceText(price.color) + ' per helai');
+  update();
+}
+
+function updatePricePreview(input, preview){
+  var clean = input.value.replace(/[^0-9]/g,'').slice(0,4);
+  if(input.value !== clean) input.value = clean;
+  preview.textContent = clean === '' ? '\u2014' : fmtSen(parseInt(clean, 10) || 0);
+}
+
+function openPriceModal(trigger){
+  lastPriceTrigger = trigger || null;
+  priceBwInput.value = price.bw;
+  priceColorInput.value = price.color;
+  previewBw.textContent = fmtSen(price.bw);
+  previewColor.textContent = fmtSen(price.color);
+  priceError.classList.remove('show');
+  priceModal.classList.add('show');
+  priceModal.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+  try{ priceSheet.focus(); }catch(e){}
+}
+
+function closePriceModal(){
+  priceModal.classList.remove('show');
+  priceModal.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+  if(lastPriceTrigger){ try{ lastPriceTrigger.focus(); }catch(e){} }
+  lastPriceTrigger = null;
+}
+
+function bindPriceInput(input, preview){
+  input.addEventListener('input', function(){
+    updatePricePreview(input, preview);
+    priceError.classList.remove('show');
+  });
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      priceSaveBtn.click();
+      return;
+    }
+    if(e.key.length === 1 && !/[0-9]/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey){
+      e.preventDefault();
+    }
+  });
+}
+bindPriceInput(priceBwInput, previewBw);
+bindPriceInput(priceColorInput, previewColor);
+
+priceBwBtn.addEventListener('click', function(){ openPriceModal(priceBwBtn); });
+priceColorBtn.addEventListener('click', function(){ openPriceModal(priceColorBtn); });
+document.getElementById('priceClose').addEventListener('click', closePriceModal);
+priceModal.addEventListener('click', function(e){
+  if(e.target === priceModal) closePriceModal();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && priceModal.classList.contains('show')) closePriceModal();
+});
+
+priceSaveBtn.addEventListener('click', function(){
+  var rawBw = priceBwInput.value.trim();
+  var rawColor = priceColorInput.value.trim();
+  if(rawBw === '' || rawColor === ''){
+    priceError.textContent = 'Sila masukkan harga untuk kedua-dua medan.';
+    priceError.classList.add('show');
+    return;
+  }
+  var nb = parseInt(rawBw, 10);
+  var nc = parseInt(rawColor, 10);
+  if(!isFinite(nb) || !isFinite(nc) || nb < 0 || nc < 0 || nb > 9999 || nc > 9999){
+    priceError.textContent = 'Harga mesti antara 0 hingga 9999 sen.';
+    priceError.classList.add('show');
+    return;
+  }
+  price.bw = nb;
+  price.color = nc;
+  savePrices();
+  renderPrices();
+  closePriceModal();
+  showToast('Harga dikemas kini');
+});
+
+document.getElementById('priceDefaultBtn').addEventListener('click', function(){
+  price.bw = DEFAULT_PRICE.bw;
+  price.color = DEFAULT_PRICE.color;
+  savePrices();
+  renderPrices();
+  closePriceModal();
+  showToast('Harga asal dipulihkan (' + priceText(price.bw) + ' / ' + priceText(price.color) + ')');
+});
+
 var root = document.documentElement;
 var themeBtn = document.getElementById('themeBtn');
 function applyTheme(t){
   root.setAttribute('data-theme', t);
   themeBtn.textContent = t === 'dark' ? 'Tukar ke Terang' : 'Tukar ke Gelap';
+  var tc = document.getElementById('themeColorMeta');
+  if(tc){ tc.setAttribute('content', t === 'dark' ? '#0f172a' : '#eef1f6'); }
 }
 applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 themeBtn.addEventListener('click', function(){
@@ -458,7 +824,184 @@ function hideLoader(){
 window.addEventListener('load', function(){ setTimeout(hideLoader, 400); });
 setTimeout(hideLoader, 2500);
 
-update();
+renderPrices();
+</script>
+<script>
+/* --- Modul Kira (penambah ringkas: 10 + 2 + 1 + 0.50 = jumlah, sesi semasa sahaja) --- */
+(function(){
+  var MAX_SEN = 99999999;
+  var tabCalc = document.getElementById('tabCalc');
+  var tabDebt = document.getElementById('tabDebt');
+  var viewCalc = document.getElementById('viewCalc');
+  var viewDebt = document.getElementById('viewDebt');
+  var amountEl = document.getElementById('debtAmount');
+  var errorEl = document.getElementById('debtError');
+  var addBtn = document.getElementById('debtAddBtn');
+  var clearBtn = document.getElementById('debtClearBtn');
+  var listEl = document.getElementById('debtList');
+  var emptyEl = document.getElementById('debtEmpty');
+  var copyBtn = document.getElementById('debtCopyBtn');
+  var totalEl = document.getElementById('debtBalance');
+  var subEl = document.getElementById('debtSub');
+
+  function newId(){
+    return Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  }
+  function money(sen){
+    return 'RM' + (sen / 100).toFixed(2);
+  }
+  function plainNum(sen){
+    return sen % 100 === 0 ? String(sen / 100) : (sen / 100).toFixed(2);
+  }
+  function clockText(d){
+    return d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true}).replace(/[\u202f\u00a0]/g,' ');
+  }
+  function dateText(d){ return d.toLocaleDateString('ms-MY'); }
+  // Buang data modul lama (jika ada) — modul ini tidak menyimpan apa-apa.
+  try{ localStorage.removeItem('pp-debts'); }catch(e){}
+  var items = [];
+  function parseAmount(str){
+    var s = String(str || '').trim().replace(/^rm/i,'').replace(/\s+/g,'').replace(',', '.');
+    if(!/^\d+(\.\d{1,2})?$/.test(s)) return null;
+    var sen = Math.round(parseFloat(s) * 100);
+    if(!isFinite(sen) || sen <= 0 || sen > MAX_SEN) return null;
+    return sen;
+  }
+  function totalSen(){
+    var total = 0;
+    items.forEach(function(r){ total += r.sen; });
+    return total;
+  }
+  function expression(){
+    return items.map(function(r){ return plainNum(r.sen); }).join(' + ');
+  }
+  function render(){
+    totalEl.textContent = money(totalSen());
+    subEl.textContent = items.length
+      ? (items.length + ' amaun' + (items.length > 1 ? ' \u00b7 ' + expression() : ''))
+      : 'Belum ada kiraan';
+    emptyEl.hidden = items.length > 0;
+    listEl.hidden = items.length === 0;
+    clearBtn.hidden = items.length === 0;
+    copyBtn.disabled = items.length === 0;
+    listEl.textContent = '';
+    items.forEach(function(r){
+      var li = document.createElement('li');
+      li.className = 'debt-item';
+      var main = document.createElement('div');
+      main.className = 'debt-item-main';
+      var num = document.createElement('div');
+      num.className = 'debt-item-note';
+      num.textContent = plainNum(r.sen);
+      main.appendChild(num);
+      var amt = document.createElement('div');
+      amt.className = 'debt-item-amt';
+      amt.textContent = '+ ' + money(r.sen);
+      var del = document.createElement('button');
+      del.className = 'debt-del';
+      del.type = 'button';
+      del.setAttribute('data-id', r.id);
+      del.setAttribute('aria-label', 'Padam ' + plainNum(r.sen));
+      del.textContent = '\u00d7';
+      li.appendChild(main);
+      li.appendChild(amt);
+      li.appendChild(del);
+      listEl.appendChild(li);
+    });
+  }
+  function addItem(){
+    var sen = parseAmount(amountEl.value);
+    if(sen === null){
+      errorEl.textContent = 'Masukkan amaun yang sah, contoh 10 atau 0.50 (maks RM999,999.99).';
+      errorEl.classList.add('show');
+      try{ amountEl.focus(); }catch(e){}
+      return;
+    }
+    errorEl.classList.remove('show');
+    items.push({ id: newId(), sen: sen });
+    amountEl.value = '';
+    render();
+    showToast(money(sen) + ' ditambah');
+    try{ amountEl.focus(); }catch(e){}
+  }
+  function buildSummary(){
+    var now = new Date();
+    return 'Kiraan - ' + dateText(now) + ' ' + clockText(now) + '\n' + expression() + ' = ' + money(totalSen());
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{
+      document.execCommand('copy');
+      showToast('Ringkasan disalin ke papan keratan');
+    }catch(e){
+      showToast('Gagal salin. Salin manual.');
+    }
+    document.body.removeChild(ta);
+  }
+  function switchTab(which){
+    var isDebt = which === 'debt';
+    viewCalc.hidden = isDebt;
+    viewDebt.hidden = !isDebt;
+    tabCalc.classList.toggle('active', !isDebt);
+    tabDebt.classList.toggle('active', isDebt);
+    tabCalc.setAttribute('aria-selected', isDebt ? 'false' : 'true');
+    tabDebt.setAttribute('aria-selected', isDebt ? 'true' : 'false');
+    if(isDebt) render();
+  }
+  tabCalc.addEventListener('click', function(){ switchTab('calc'); });
+  tabDebt.addEventListener('click', function(){ switchTab('debt'); });
+  addBtn.addEventListener('click', addItem);
+  amountEl.addEventListener('input', function(){
+    var clean = amountEl.value.replace(/[^0-9.,]/g,'').slice(0,12);
+    if(amountEl.value !== clean) amountEl.value = clean;
+    errorEl.classList.remove('show');
+  });
+  amountEl.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); addItem(); }
+  });
+  listEl.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.debt-del') : null;
+    if(!btn) return;
+    var id = btn.getAttribute('data-id');
+    var before = items.length;
+    items = items.filter(function(r){ return r.id !== id; });
+    if(items.length !== before){
+      render();
+      showToast('Item dipadam');
+    }
+  });
+  clearBtn.addEventListener('click', function(){
+    if(!items.length) return;
+    if(window.confirm('Kosongkan semua kiraan?')){
+      items = [];
+      render();
+      showToast('Kiraan dikosongkan');
+    }
+  });
+  copyBtn.addEventListener('click', function(){
+    var text = buildSummary();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        showToast('Ringkasan disalin ke papan keratan');
+      }).catch(function(){ fallbackCopy(text); });
+    }else{
+      fallbackCopy(text);
+    }
+  });
+  render();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function (err) { console.warn('SW gagal:', err); });
+  });
+}
 </script>
 </body>
 </html>
