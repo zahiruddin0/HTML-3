@@ -1,4 +1,4 @@
-const CACHE_NAME = 'waktu-solat-2027-oura-v2';
+const CACHE_NAME = 'waktu-solat-2027-oura-v3';
 const CACHE_PREFIX = 'waktu-solat-2027-oura-v';
 const PRECACHE = [
   './',
