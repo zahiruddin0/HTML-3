@@ -1,0 +1,322 @@
+/* GitSlice design tokens — mapped from DESIGN.md (GitHub analysis, getdesign.md).
+   Fonts are self-hosted; no external CDN at runtime. */
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("../assets/fonts/MonaSansVF.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mona Sans Mono";
+  src: url("../assets/fonts/MonaSansMonoVF.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Type */
+  --font-sans: "Mona Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Mona Sans Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Brand & accent */
+  --primary: #08872b;
+  --primary-hover: #076f24;
+  --primary-active: #065e1f;
+  --primary-deep: #0d6731;
+  --primary-bright: #5fed83;
+  --quote-green: #23ea57;
+  --primary-wash: #ebf9f4;
+  --primary-wash-dark: #0d3024;
+  --link: #0055d5;
+  --stat: var(--primary);
+  --cursor: var(--primary);
+  --footer-rule: var(--primary-deep);
+
+  /* Surfaces */
+  --canvas: #ffffff;
+  --surface-soft: #f2f5f3;
+  --surface-pill: #f9fbf9;
+  --grid-line: #e7ebe9;
+  --control-fill: #f0f0f0;
+  --control-hover: #e6e9e7;
+  --control-fill-soft: #e4e7e5;
+  --control-fill-tier: #d6d8d6;
+  --mark-bg: #23ea57;
+  --mark-fg: #000000;
+  --spectrum-1: #0055d5;
+  --spectrum-2: #08872b;
+  --spectrum-3: #8250df;
+  --spectrum-4: #bf3989;
+  --backdrop: rgba(0, 0, 0, 0.55);
+
+  /* Lines */
+  --hairline: #d2d9d4;
+  --hairline-soft: #e4ebe6;
+  --hairline-strong: #b6bfb8;
+
+  /* Text */
+  --ink: #000000;
+  --ink-body: #1f2328;
+  --ink-muted: #58635b;
+  --ink-inverse: #ffffff;
+  --ink-inverse-soft: #f0f6fc;
+  --ink-inverse-muted: #a4aea6;
+  --focus: #0969da;
+
+  /* Semantic */
+  --info-bg: #deebf4;
+  --info-fg: #0b2a45;
+  --info-border: #b9d5ea;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --danger-border: #f3b6b0;
+  --warn: #8a4b00;
+  --warn-bg: #fff7e6;
+  --warn-border: #f0cf94;
+  --ok: #0d6731;
+  --ok-bg: #ebf9f4;
+  --ok-border: #b9e3cf;
+  --code-bg: #f2f5f3;
+  --code-border: #e0e6e2;
+  --hover-row: #f6f8f7;
+
+  /* Shape */
+  --r-xs: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 12px;
+  --r-full: 9999px;
+
+  /* Layout */
+  --frame-max: 1280px;
+  --header-h: 68px;
+  --pad: 32px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --primary: #08872b;
+  --primary-hover: #0a9a32;
+  --primary-active: #076f24;
+  --primary-deep: #5fed83;
+  --primary-bright: #5fed83;
+  --quote-green: #23ea57;
+  --primary-wash: #0d3024;
+  --primary-wash-dark: #0d3024;
+  --link: #a2daff;
+  --stat: var(--primary-bright);
+  --cursor: var(--primary-bright);
+  --footer-rule: var(--primary-bright);
+
+  --canvas: #000000;
+  --surface-soft: #0a0f0c;
+  --surface-pill: #0f1511;
+  --grid-line: #131a15;
+  --control-fill: #1f1f1f;
+  --control-hover: #2a2a2a;
+  --control-fill-soft: #1a211c;
+  --control-fill-tier: #2a312c;
+  --mark-bg: #5fed83;
+  --mark-fg: #000000;
+  --spectrum-1: #4c8dff;
+  --spectrum-2: #23ea57;
+  --spectrum-3: #a371f7;
+  --spectrum-4: #f778ba;
+  --backdrop: rgba(0, 0, 0, 0.7);
+
+  --hairline: #2a332d;
+  --hairline-soft: #191f1b;
+  --hairline-strong: #353d37;
+
+  --ink: #ffffff;
+  --ink-body: #f0f6fc;
+  --ink-muted: #a4aea6;
+  --ink-inverse: #000000;
+  --ink-inverse-soft: #0a0f0c;
+  --ink-inverse-muted: #58635b;
+  --focus: #58a6ff;
+
+  --info-bg: #10243a;
+  --info-fg: #d7ecff;
+  --info-border: #1f4266;
+  --danger: #ff8f86;
+  --danger-bg: #25100e;
+  --danger-border: #5c2420;
+  --warn: #f0b35a;
+  --warn-bg: #22180a;
+  --warn-border: #523c14;
+  --ok: #5fed83;
+  --ok-bg: #0d3024;
+  --ok-border: #17523e;
+  --code-bg: #0f1511;
+  --code-border: #232c26;
+  --hover-row: #0c120e;
+}
+
+/* Reset & base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+h1, h2, h3, h4, p, figure, ul, ol, dl, dd {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+}
+
+::selection {
+  background: var(--mark-bg);
+  color: var(--mark-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--r-md);
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.ico {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cursor {
+  display: inline-block;
+  width: 9px;
+  height: 14px;
+  background: var(--cursor);
+  flex: none;
+  animation: gs-blink 1.2s steps(1, end) infinite;
+}
+
+@keyframes gs-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .cursor {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --pad: 20px;
+  }
+}

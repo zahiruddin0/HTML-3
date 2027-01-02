@@ -1,1 +1,575 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="page_title">GitSlice — Muat turun folder GitHub sebagai ZIP bersih</title>
+  <meta name="description" content="Muat turun mana-mana folder, fail atau repo GitHub sebagai ZIP. Pilih fail, kecualikan corak, dan dapatkan nama fail bersih tanpa %20." data-i18n-attr="content:meta_desc">
+  <meta name="theme-color" content="#ffffff" id="theme-color">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="GitSlice">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('gitslice.theme');
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        var lang = localStorage.getItem('gitslice.lang');
+        if (lang === 'ms' || lang === 'en') document.documentElement.lang = lang;
+      } catch (e) { /* storage blocked: keep defaults */ }
+    })();
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#alat" data-i18n="skip">Langkau ke alat</a>
 
+  <!-- Inline SVG icon sprite: no icon fonts, no emoji, no external requests -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h5l2 2.2h8A1.5 1.5 0 0 1 21 9.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol>
+      <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3 8V6.5A1.5 1.5 0 0 1 4.5 5h5l2 2.2h7A1.5 1.5 0 0 1 20 8.7V10"/><path d="M3.3 10h18.2a1 1 0 0 1 .96 1.27l-1.8 6.5A2 2 0 0 1 18.73 19H4.8a1.5 1.5 0 0 1-1.48-1.25L2.3 11.2A1 1 0 0 1 3.3 10z"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+      <symbol id="i-file-code" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m10.5 12.5-2 2.5 2 2.5M13.5 12.5l2 2.5-2 2.5"/></symbol>
+      <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 12.5h6M9 16h6"/></symbol>
+      <symbol id="i-file-image" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="10" cy="13" r="1"/><path d="m9 18 2.4-2.4 1.6 1.6 2-2 1.5 2.3"/></symbol>
+      <symbol id="i-file-archive" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M10 12h2M10 15h2M12 10h2"/></symbol>
+      <symbol id="i-file-media" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m11 12.5 4 2.3-4 2.3z"/></symbol>
+      <symbol id="i-file-config" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h2M10 12h10M4 17h7M15 17h5"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="13" cy="17" r="2"/></symbol>
+      <symbol id="i-file-font" viewBox="0 0 24 24"><path d="M5 18 10 6h1l5 12M7.2 14h6.6M17 9h2M17 12h2"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.07 0l2-2A5 5 0 0 0 12 4l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.07 0l-2 2A5 5 0 0 0 12 20l1.1-1.1"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-3 3 2.5 2.5M15 8l2.5 2.5"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.8l-5.3 2.8 1.1-5.8L3.5 9.7l5.9-.8z"/></symbol>
+      <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4.5-6 3.5-10 6"/></symbol>
+      <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m0 0-5-5m5 5-5 5"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 7.8 7 10 4-2.2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 11.5V4.5a1 1 0 0 1 1-1h7l9 9-8 8z"/><circle cx="8" cy="8" r="1.3"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16M9.9 6c.7-.3 1.4-.5 2.1-.5 6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3 4M6 7.8A16.6 16.6 0 0 0 2.5 12S6 18.5 12 18.5c1.2 0 2.3-.2 3.3-.6"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.5 3.8 5.3 3.8 8.5s-1.2 6-3.8 8.5c-2.6-2.5-3.8-5.3-3.8-8.5s1.2-6 3.8-8.5z"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 14 4-4"/><circle cx="12" cy="14" r="1"/><path d="M3 20h18"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14 4.5L20 16M20 20v-4h-4"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M9 11h6M9 15h4"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="brand" href="#top" data-i18n-attr="aria-label:brand_aria">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="7" fill="#08872b"/>
+          <path d="M5.5 10.5a2 2 0 0 1 2-2h5.2l2.2 2.4h9.1a2 2 0 0 1 2 2v9.6a2 2 0 0 1-2 2h-16.5a2 2 0 0 1-2-2z" fill="#ffffff"/>
+          <path d="M16 14.2v7.2m0 0-3.2-3.2m3.2 3.2 3.2-3.2" fill="none" stroke="#08872b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">GitSlice</span>
+        <span class="brand-ver">v0.1</span>
+      </a>
+      <nav class="nav" aria-label="Navigasi">
+        <a href="#alat" data-i18n="nav_tool">Alat</a>
+        <a href="#ciri" data-i18n="nav_features">Ciri</a>
+        <a href="#cara" data-i18n="nav_how">Cara guna</a>
+        <a href="#soalan" data-i18n="nav_faq">Soalan lazim</a>
+      </nav>
+      <div class="top-actions">
+        <div class="seg" role="group" data-i18n-attr="aria-label:lang_aria">
+          <button type="button" data-lang="ms" aria-pressed="true" data-i18n="lang_ms">BM</button>
+          <button type="button" data-lang="en" aria-pressed="false" data-i18n="lang_en">EN</button>
+        </div>
+        <button type="button" id="theme-btn" class="icon-btn" data-i18n-attr="aria-label:theme_aria,title:theme_aria">
+          <svg class="ico icon-sun" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>
+          <svg class="ico icon-moon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg>
+        </button>
+        <button type="button" id="token-btn" class="icon-btn" data-i18n-attr="aria-label:token_aria,title:token_aria">
+          <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-key"></use></svg>
+          <span class="token-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="frame">
+        <div class="hero-inner pad">
+          <p class="eyebrow"><span data-i18n="hero_eyebrow">Alat muat turun folder GitHub</span><span class="cursor" aria-hidden="true"></span></p>
+          <h1 id="hero-title" class="hero-title" data-i18n="hero_title">Muat turun bahagian GitHub yang anda perlu sahaja.</h1>
+          <p class="hero-sub" data-i18n="hero_sub">Tampal pautan folder, fail atau repo. Pilih fail, kecualikan yang tak perlu, dan dapatkan ZIP dengan nama fail yang bersih — tiada %20, tiada kejutan.</p>
+
+          <form id="url-form" class="url-form" novalidate>
+            <div class="url-field">
+              <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-link"></use></svg>
+              <label class="sr-only" for="url-input" data-i18n="url_label">Pautan GitHub</label>
+              <input id="url-input" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-attr="placeholder:url_placeholder" placeholder="Tampal pautan GitHub… contoh: github.com/pengguna/repo/tree/main/folder">
+            </div>
+            <div class="url-actions">
+              <button type="button" id="paste-btn" class="btn btn-ghost">
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clipboard"></use></svg>
+                <span data-i18n="paste">Tampal</span>
+              </button>
+              <button type="submit" id="check-btn" class="btn btn-primary">
+                <span data-i18n="check">Semak</span>
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="hero-meta">
+            <span class="meta-item"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span data-i18n="meta_1">Tanpa akaun untuk repo awam</span></span>
+            <span class="meta-item"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span data-i18n="meta_2">Fail diproses dalam pelayar anda</span></span>
+            <span class="meta-item"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span data-i18n="meta_3">Sumber terbuka MIT</span></span>
+          </div>
+          <p class="hero-sample">
+            <span data-i18n="try_sample">Cuba contoh:</span>
+            <button type="button" id="sample-btn" class="sample-btn" data-i18n-attr="aria-label:sample_aria">https://github.com/MinhasKamal/DownGit/tree/master/app</button>
+          </p>
+        </div>
+        <div class="spectrum" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      </div>
+    </section>
+
+    <section id="alat" class="band-paper tool-band" aria-labelledby="tool-title">
+      <div class="frame pad">
+        <div class="tool-head">
+          <div>
+            <p class="eyebrow"><span data-i18n="tool_eyebrow">Alat</span><span class="cursor" aria-hidden="true"></span></p>
+            <h2 id="tool-title" class="h-section" data-i18n="tool_title">Pilih apa yang perlu. Selebihnya tinggalkan.</h2>
+          </div>
+          <p class="tool-sub" data-i18n="tool_sub">Semak pautan dahulu. Tiada apa-apa dimuat turun sehingga anda tekan butang muat turun.</p>
+        </div>
+
+        <div id="tool-empty" class="empty-card">
+          <div class="empty-main">
+            <span class="icon-tile" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-folder-open"></use></svg></span>
+            <div>
+              <h3 data-i18n="empty_title">Bersedia untuk mengiris repo?</h3>
+              <p data-i18n="empty_text">Tampal pautan folder, fail atau repo GitHub di atas. GitSlice akan membaca senarai fail, membiarkan anda pilih apa yang perlu, kemudian membungkusnya menjadi satu ZIP.</p>
+            </div>
+          </div>
+          <ol class="empty-steps">
+            <li class="empty-step"><span class="n">01</span><span data-i18n="empty_step1">Tampal pautan GitHub, atau tekan “Cuba contoh”.</span></li>
+            <li class="empty-step"><span class="n">02</span><span data-i18n="empty_step2">Semak fail, tapis corak yang tak perlu, dan edit nama ZIP.</span></li>
+            <li class="empty-step"><span class="n">03</span><span data-i18n="empty_step3">Muat turun — ZIP dibina dalam pelayar anda.</span></li>
+          </ol>
+        </div>
+
+        <div id="alert" class="alert" role="alert" hidden></div>
+
+        <div id="loading" class="loading-panel" hidden aria-live="polite">
+          <div class="loading-card">
+            <span class="spinner" aria-hidden="true"></span>
+            <div class="loading-copy">
+              <div id="loading-title" class="loading-title"></div>
+              <div class="loading-sub" data-i18n="loading_sub">GitSlice sedang bercakap terus dengan API GitHub. Tiada apa-apa dimuat turun lagi.</div>
+            </div>
+            <button type="button" id="loading-cancel-btn" class="btn btn-secondary btn-sm" data-i18n="loading_cancel">Batalkan</button>
+          </div>
+        </div>
+
+        <div id="app" class="tray" hidden>
+          <section class="repo-card" aria-labelledby="repo-fullname">
+            <div class="repo-top">
+              <img id="repo-avatar" class="repo-avatar" src="assets/favicon.svg" alt="" width="48" height="48" referrerpolicy="no-referrer">
+              <div class="repo-id">
+                <div class="repo-eyebrow">
+                  <span id="repo-eyebrow">Repositori awam</span>
+                  <span id="repo-badge-archived" class="badge" hidden><span data-i18n="badge_archived">Diarkibkan</span></span>
+                </div>
+                <h3 id="repo-fullname" class="repo-fullname"><a id="repo-link" href="#" target="_blank" rel="noopener noreferrer">owner/repo</a></h3>
+                <p id="repo-desc" class="repo-desc"></p>
+              </div>
+              <a id="repo-open" class="repo-open" href="#" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="repo_open">Buka di GitHub</span>
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg>
+              </a>
+            </div>
+            <div class="repo-stats">
+              <div class="stat">
+                <div id="stat-stars" class="stat-val">—</div>
+                <div class="stat-cap" data-i18n="stat_stars">Bintang</div>
+              </div>
+              <div class="stat">
+                <div id="stat-branch" class="stat-val">—</div>
+                <div class="stat-cap" data-i18n="stat_branch">Cabang</div>
+              </div>
+              <div class="stat">
+                <div id="stat-lang" class="stat-val">—</div>
+                <div class="stat-cap" data-i18n="stat_lang">Bahasa</div>
+              </div>
+              <div class="stat">
+                <div id="stat-license" class="stat-val">—</div>
+                <div class="stat-cap" data-i18n="stat_license">Lesen</div>
+              </div>
+            </div>
+            <div class="target-bar">
+              <span class="target-label" data-i18n="target_label">Sasaran</span>
+              <span class="target-value">
+                <span id="target-ref" class="target-ref"></span>
+                <span id="target-sep" class="target-sep">/</span>
+                <span id="target-path" class="target-path"></span>
+              </span>
+              <span id="target-note" class="target-note"></span>
+            </div>
+          </section>
+
+          <section class="workbench">
+            <div class="toolbar">
+              <div class="filter-row">
+                <div class="field">
+                  <label class="field-label" for="file-search" data-i18n="search_label">Cari fail</label>
+                  <div class="field-control">
+                    <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+                    <input id="file-search" class="input" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-attr="placeholder:search_placeholder" placeholder="Tapis mengikut nama atau laluan…">
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="exclude-input" data-i18n="exclude_label">Kecualikan corak</label>
+                  <div class="field-control">
+                    <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-filter"></use></svg>
+                    <input id="exclude-input" class="input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="exclude-hint" data-i18n-attr="placeholder:exclude_placeholder" placeholder="cth. node_modules, *.min.js, docs/">
+                  </div>
+                  <p id="exclude-hint" class="field-hint" data-i18n="exclude_hint">Tanpa “/”: sepadan di mana-mana. Dengan “/”: sepadan dari akar repo. Pisahkan dengan koma atau baris baharu.</p>
+                </div>
+              </div>
+              <div class="action-row">
+                <div class="btn-group">
+                  <button type="button" id="select-all-btn" class="btn btn-secondary btn-sm">
+                    <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>
+                    <span data-i18n="select_all">Pilih semua</span>
+                  </button>
+                  <button type="button" id="clear-btn" class="btn btn-secondary btn-sm">
+                    <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
+                    <span data-i18n="clear">Kosongkan</span>
+                  </button>
+                  <button type="button" id="expand-btn" class="btn btn-secondary btn-sm">
+                    <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-folder-open"></use></svg>
+                    <span id="expand-btn-label" data-i18n="expand_all">Kembangkan semua</span>
+                  </button>
+                </div>
+                <button type="button" id="copy-link-btn" class="btn btn-secondary btn-sm">
+                  <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-link"></use></svg>
+                  <span data-i18n="copy_link">Salin pautan kongsi</span>
+                </button>
+              </div>
+            </div>
+            <p id="filter-note" class="filter-note" hidden></p>
+            <div class="tree-box">
+              <div class="tree-head" aria-hidden="true">
+                <span class="th-name" data-i18n="tree_col_name">Nama</span>
+                <span class="th-size" data-i18n="tree_col_size">Saiz</span>
+              </div>
+              <div id="tree" class="tree-body"></div>
+              <div id="tree-empty" class="tree-empty" hidden>
+                <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+                <div>
+                  <strong id="tree-empty-title"></strong>
+                  <span id="tree-empty-text"></span>
+                </div>
+              </div>
+            </div>
+            <div class="actionbar">
+              <div class="fn-group">
+                <label class="lbl-mono" for="filename-input" data-i18n="filename_label">Nama fail ZIP</label>
+                <div class="fn-fused">
+                  <input id="filename-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" aria-describedby="fn-hint">
+                  <span class="fn-suffix mono" aria-hidden="true">.zip</span>
+                </div>
+                <p id="fn-hint" class="fn-hint" data-i18n="fn_hint">Edit nama jika perlu. Ruang dan aksara tidak sah dibersihkan secara automatik.</p>
+              </div>
+              <div class="dl-group">
+                <label class="check-line" data-i18n-attr="title:root_toggle_title">
+                  <input type="checkbox" id="root-toggle" class="cb" checked>
+                  <span data-i18n="root_toggle">Bungkus dalam folder akar dalam ZIP</span>
+                </label>
+                <div class="sel-line">
+                  <span id="sel-summary" class="sel-summary" aria-live="polite">—</span>
+                  <span id="sel-warn" class="sel-warn" hidden>
+                    <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>
+                    <span data-i18n="sel_warn">Pilihan melebihi 150 MB — mungkin lambat atau gagal pada peranti bermemori rendah.</span>
+                  </span>
+                </div>
+                <button type="button" id="download-btn" class="btn btn-primary btn-lg">
+                  <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>
+                  <span data-i18n="download">Muat turun ZIP</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section id="progress" class="progress-panel" hidden aria-live="polite">
+            <div class="progress-top">
+              <span id="progress-label" class="progress-label"></span>
+              <span id="progress-pct" class="progress-pct">0%</span>
+            </div>
+            <div id="progress-bar-wrap" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="progress-bar" class="progress-fill"></div>
+            </div>
+            <div class="progress-bottom">
+              <div class="progress-meta">
+                <span id="progress-current" class="progress-current"></span>
+                <span id="progress-speed" class="progress-speed"></span>
+              </div>
+              <button type="button" id="cancel-btn" class="btn btn-secondary btn-sm" data-i18n="loading_cancel">Batalkan</button>
+            </div>
+          </section>
+
+          <div id="result" class="result-panel" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <p id="rate-line" class="rate-line mono" hidden></p>
+      </div>
+    </section>
+
+    <section id="ciri" class="section" aria-labelledby="features-title">
+      <div class="frame">
+        <div class="pad">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><span data-i18n="feat_eyebrow">Kenapa GitSlice</span><span class="cursor" aria-hidden="true"></span></p>
+              <h2 id="features-title" class="h-section" data-i18n="feat_title">Perkara kecil yang DownGit lupa.</h2>
+            </div>
+            <p class="lead" data-i18n="feat_lead">Setiap keputusan dibina untuk satu tugas: mengambil sebahagian repo GitHub dengan cepat, bersih dan jujur tentang hadnya.</p>
+          </div>
+        </div>
+        <div class="cells cells-3">
+          <article class="feature">
+            <span class="icon-tile" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-tag"></use></svg></span>
+            <span class="tag" data-i18n="feat1_tag">01 / Penamaan</span>
+            <h3 data-i18n="feat1_title">Nama fail bersih, bukan %20</h3>
+            <p data-i18n="feat1_text">Setiap segmen URL disahkod sekali, ruang menjadi sengkang dan aksara haram dibuang. “Tugas%20Projek%20Python” menjadi tugas-projek-python.zip — selamat untuk Windows, macOS, Linux dan terminal.</p>
+          </article>
+          <article class="feature">
+            <span class="icon-tile" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-folder-open"></use></svg></span>
+            <span class="tag" data-i18n="feat2_tag">02 / Pemilih fail</span>
+            <h3 data-i18n="feat2_title">Pilih fail, bukan seluruh folder</h3>
+            <p data-i18n="feat2_text">Lihat pokok fail sebenar dengan saiz setiap fail. Tanda atau nyah tanda folder dengan kotak semak tiga keadaan, atau cari fail tertentu dahulu.</p>
+          </article>
+          <article class="feature">
+            <span class="icon-tile" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-filter"></use></svg></span>
+            <span class="tag" data-i18n="feat3_tag">03 / Penapis</span>
+            <h3 data-i18n="feat3_title">Kecualikan corak yang membazir</h3>
+            <p data-i18n="feat3_text">Buang node_modules, *.lock, *.min.js atau docs/ sebelum memuat turun. Fail yang sepadan disembunyikan dan tidak diminta dari GitHub, jadi ia lebih cepat dan lebih kecil.</p>
+          </article>
+          <article class="feature">
+            <span class="icon-tile" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-gauge"></use></svg></span>
+            <span class="tag" data-i18n="feat4_tag">04 / Akses</span>
+            <h3 data-i18n="feat4_title">Repo awam terus jalan</h3>
+            <p data-i18n="feat4_text">Tiada akaun diperlukan untuk repo awam. Token GitHub pilihan membuka repo persendirian dan menaikkan kuota API daripada 60 kepada 5,000 permintaan sejam.</p>
+          </article>
+          <article class="feature">
+            <span class="icon-tile" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-shield"></use></svg></span>
+            <span class="tag" data-i18n="feat5_tag">05 / Privasi</span>
+            <h3 data-i18n="feat5_title">Tiada pelayan, tiada analitik</h3>
+            <p data-i18n="feat5_text">Semua pemprosesan berlaku dalam pelayar anda. Tiada CDN, tiada iklan, tiada pengesanan — pelayar bercakap terus dengan GitHub, dan token anda tidak pernah sampai kepada kami.</p>
+          </article>
+          <article class="feature">
+            <span class="icon-tile" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-link"></use></svg></span>
+            <span class="tag" data-i18n="feat6_tag">06 / Kongsi</span>
+            <h3 data-i18n="feat6_title">Pautan kongsi yang beradab</h3>
+            <p data-i18n="feat6_text">Pautan kongsi membuka pratonton dahulu, bukan terus memuat turun secara senyap. Pilihan fail dan nama fail boleh disemak sebelum apa-apa disimpan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cara" class="section how" aria-labelledby="how-title">
+      <div class="frame">
+        <div class="pad">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><span data-i18n="how_eyebrow">Cara guna</span><span class="cursor" aria-hidden="true"></span></p>
+              <h2 id="how-title" class="h-section" data-i18n="how_title">Tiga langkah, tiada pemasangan.</h2>
+            </div>
+            <p class="lead" data-i18n="how_lead">GitSlice ialah laman statik. Ia berfungsi di mana-mana hosting atau terus dari cakera — asalkan ada sambungan ke GitHub.</p>
+          </div>
+        </div>
+        <div class="cells cells-3">
+          <article class="step">
+            <div class="num" aria-hidden="true">01</div>
+            <h3 data-i18n="step1_title">Tampal pautan GitHub</h3>
+            <p data-i18n="step1_text">Salin pautan halaman repo, folder (/tree/) atau fail (/blob/) dari GitHub. Pautan mentah raw.githubusercontent.com juga diterima.</p>
+            <span class="code">github.com/user/repo/tree/main/folder</span>
+          </article>
+          <article class="step">
+            <div class="num" aria-hidden="true">02</div>
+            <h3 data-i18n="step2_title">Pilih dan kemaskan</h3>
+            <p data-i18n="step2_text">Semak senarai fail, tanda apa yang perlu, kecualikan corak yang tak berguna dan edit nama ZIP. Nama dicadangkan secara automatik tanpa %20.</p>
+            <span class="code">Tugas%20Projek → tugas-projek.zip</span>
+          </article>
+          <article class="step">
+            <div class="num" aria-hidden="true">03</div>
+            <h3 data-i18n="step3_title">Muat turun ZIP</h3>
+            <p data-i18n="step3_text">GitSlice mengambil setiap fail yang dipilih, memampatkan yang boleh dimampatkan, dan menyimpan satu ZIP dengan folder akar yang kemas.</p>
+            <span class="code">tugas-projek.zip</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="soalan" class="section" aria-labelledby="faq-title">
+      <div class="frame pad">
+        <div class="faq-layout">
+          <div class="faq-intro">
+            <p class="eyebrow"><span data-i18n="faq_eyebrow">Soalan lazim</span><span class="cursor" aria-hidden="true"></span></p>
+            <h2 id="faq-title" class="h-section" data-i18n="faq_title">Jawapan jujur tentang had GitSlice.</h2>
+            <p class="lead" data-i18n="faq_lead">Tiada janji ajaib. Ini yang anda perlu tahu sebelum bergantung pada GitSlice untuk kerja penting.</p>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary><span data-i18n="q1">Perlukah akaun atau token GitHub?</span><span class="faq-icon" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-plus"></use></svg></span></summary>
+              <div class="faq-answer"><p data-i18n="a1">Tidak untuk repo awam. Tanpa token, GitHub membenarkan 60 permintaan API sejam bagi setiap alamat IP; satu semakan biasanya menggunakan dua hingga empat permintaan. Token GitHub peribadi (disimpan dalam pelayar anda) menaikkan kuota kepada 5,000 sejam dan diperlukan untuk repo persendirian.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span data-i18n="q2">Kenapa nama fail DownGit ada %20?</span><span class="faq-icon" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-plus"></use></svg></span></summary>
+              <div class="faq-answer"><p data-i18n="a2">URL mengekod ruang sebagai %20, dan alat lama terus menggunakan segmen URL itu sebagai nama fail. GitSlice menyahkod setiap segmen sekali sahaja, menukar ruang kepada sengkang, membuang aksara terlarang dan menyelamatkan nama terpelihara Windows seperti CON. Contohnya “Tugas%20Projek” menjadi tugas-projek.zip.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span data-i18n="q3">Adakah fail saya dimuat naik ke pelayan GitSlice?</span><span class="faq-icon" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-plus"></use></svg></span></summary>
+              <div class="faq-answer"><p data-i18n="a3">Tidak. Tiada pelayan GitSlice dalam versi ini. Semua data diambil terus dari api.github.com, raw.githubusercontent.com dan media.githubusercontent.com ke dalam pelayar anda, kemudian ZIP dibina di peranti anda. Tiada analitik, iklan atau CDN pihak ketiga.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span data-i18n="q4">Apakah had sebenar GitSlice?</span><span class="faq-icon" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-plus"></use></svg></span></summary>
+              <div class="faq-answer"><p data-i18n="a4">Repositori sangat besar yang senarai pokoknya dipotong oleh GitHub akan disemak melalui Contents API, terhad kepada kira-kira 40 folder. Jika masih terlalu besar, GitSlice berhenti dan memberitahu — ia tidak akan memuat turun senarai yang tidak lengkap secara senyap. Submodul dipaparkan tetapi tidak disertakan. Fail Git LFS diambil melalui media.githubusercontent.com. ZIP dibina dalam memori, jadi pilihan yang sangat besar terhad kepada memori peranti anda.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span data-i18n="q5">Boleh guna untuk repo persendirian?</span><span class="faq-icon" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-plus"></use></svg></span></summary>
+              <div class="faq-answer"><p data-i18n="a5">Boleh, dengan token GitHub yang mempunyai akses baca kepada repo tersebut. Buat fine-grained token dengan kebenaran “Contents: Read-only”, atau classic token dengan skop repo. Token disimpan dalam localStorage dan hanya dihantar ke GitHub — tetapi ingat, sesiapa yang boleh menggunakan pelayar yang sama boleh melihatnya.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span data-i18n="q6">Kenapa pautan kongsi tidak terus memuat turun?</span><span class="faq-icon" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-plus"></use></svg></span></summary>
+              <div class="faq-answer"><p data-i18n="a6">Pautan yang dimuat turun secara automatik boleh mengejutkan penerima dan menghabiskan kuota mereka tanpa persetujuan. Pautan kongsi GitSlice membuka pratonton berserta nama fail yang dicadangkan; penerima masih perlu menekan butang muat turun.</p></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame pad">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" data-i18n-attr="aria-label:brand_aria">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <rect width="32" height="32" rx="7" fill="#08872b"/>
+              <path d="M5.5 10.5a2 2 0 0 1 2-2h5.2l2.2 2.4h9.1a2 2 0 0 1 2 2v9.6a2 2 0 0 1-2 2h-16.5a2 2 0 0 1-2-2z" fill="#ffffff"/>
+              <path d="M16 14.2v7.2m0 0-3.2-3.2m3.2 3.2 3.2-3.2" fill="none" stroke="#08872b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="brand-name">GitSlice</span>
+          </a>
+          <p data-i18n="footer_tagline">Alat statik untuk mengambil sebahagian repo GitHub sebagai ZIP yang kemas. Tiada pelayan, tiada pengesanan, tiada %20.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_tool">Alat</h4>
+          <ul>
+            <li><a href="#alat" data-i18n="nav_tool">Alat</a></li>
+            <li><a href="#ciri" data-i18n="nav_features">Ciri</a></li>
+            <li><a href="#cara" data-i18n="nav_how">Cara guna</a></li>
+            <li><a href="#soalan" data-i18n="nav_faq">Soalan lazim</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_resources">Rujukan</h4>
+          <ul>
+            <li><a href="DESIGN.md" target="_blank" rel="noopener" data-i18n="footer_res_design">Sistem reka bentuk (DESIGN.md)</a></li>
+            <li><a href="https://github.com/101arrowz/fflate" target="_blank" rel="noopener noreferrer" data-i18n="footer_res_fflate">fflate — pustaka ZIP</a></li>
+            <li><a href="https://github.com/github/mona-sans" target="_blank" rel="noopener noreferrer" data-i18n="footer_res_font">Mona Sans oleh GitHub</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_privacy">Privasi</h4>
+          <ul>
+            <li><span data-i18n="footer_privacy_1">Tiada analitik atau iklan</span></li>
+            <li><span data-i18n="footer_privacy_2">Tiada CDN masa jalan</span></li>
+            <li><span data-i18n="footer_privacy_3">Token dalam pelayar anda sahaja</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer_legal">© 2027 GitSlice · MIT · Tidak bergabung dengan GitHub, Inc.</span>
+        <span data-i18n="footer_credit">Dibina dengan teliti oleh Zahiruddin</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="token-dialog" class="dialog" aria-labelledby="token-title">
+    <div class="dialog-head">
+      <h2 id="token-title" class="dialog-title" data-i18n="token_title">Token akses GitHub</h2>
+      <button type="button" id="token-close-btn" class="icon-btn dialog-close" data-i18n-attr="aria-label:token_close,title:token_close">
+        <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-text" data-i18n="token_intro">Token diperlukan untuk repo persendirian dan menaikkan kuota API daripada 60 kepada 5,000 permintaan sejam. Untuk repo awam, ia pilihan sahaja.</p>
+      <ul class="token-list">
+        <li data-i18n="token_step1">Buat fine-grained personal access token dengan kebenaran “Contents: Read-only” (atau classic token dengan skop repo).</li>
+        <li data-i18n="token_step2">Tampal token di bawah dan tekan Simpan. GitSlice mengesahkannya terus dengan GitHub.</li>
+        <li data-i18n="token_step3">Token disimpan dalam localStorage pelayar ini sahaja dan hanya dihantar ke api.github.com, raw.githubusercontent.com dan media.githubusercontent.com.</li>
+      </ul>
+      <div class="token-field">
+        <label class="lbl-mono" for="token-input" data-i18n="token_label">Personal access token</label>
+        <div class="token-input-wrap">
+          <input id="token-input" class="input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-attr="placeholder:token_placeholder" placeholder="github_pat_… atau ghp_…">
+          <button type="button" id="token-vis-btn" class="vis-btn" aria-pressed="false" data-i18n-attr="aria-label:token_show,title:token_show">
+            <svg class="ico vis-show" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg>
+            <svg class="ico vis-hide" aria-hidden="true" focusable="false"><use href="#i-eye-off"></use></svg>
+          </button>
+        </div>
+      </div>
+      <p id="token-status" class="token-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" id="token-save-btn" class="btn btn-primary"><span data-i18n="token_save">Simpan token</span></button>
+        <button type="button" id="token-clear-btn" class="btn btn-secondary"><span data-i18n="token_clear">Buang token</span></button>
+      </div>
+      <div class="dialog-foot">
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="token_create">Cipta token GitHub</span>
+          <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg>
+        </a>
+        <span data-i18n="token_privacy">Token tidak pernah dihantar kepada kami — tiada pelayan GitSlice.</span>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="vendor/fflate.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/util.js"></script>
+  <script defer src="js/naming.js"></script>
+  <script defer src="js/github.js"></script>
+  <script defer src="js/smooth.js"></script>
+  <script defer src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function (err) { console.warn('SW gagal:', err); });
+      });
+    }
+  </script>
+</body>
+</html>
