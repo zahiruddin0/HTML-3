@@ -8,8 +8,8 @@
 
   var DICT = {
     ms: {
-      page_title: 'GitSlice — Muat turun folder GitHub sebagai ZIP bersih',
-      meta_desc: 'Muat turun mana-mana folder, fail atau repo GitHub sebagai ZIP. Pilih fail, kecualikan corak, dan dapatkan nama fail bersih tanpa %20. Percuma, tanpa akaun untuk repo awam.',
+      page_title: 'GitSlice — Muat turun folder, fail atau repo GitHub sebagai ZIP bersih',
+      meta_desc: 'Muat turun folder, fail atau repo GitHub sebagai ZIP bersih. Pilih fail, kecualikan corak, dapatkan nama fail tanpa %20. Percuma untuk repo awam.',
       skip: 'Langkau ke alat',
       brand_aria: 'GitSlice — ke atas',
       nav_tool: 'Alat',
@@ -245,8 +245,8 @@
     },
 
     en: {
-      page_title: 'GitSlice — Download any GitHub folder as a clean ZIP',
-      meta_desc: 'Download any GitHub folder, file or repo as a ZIP. Pick files, exclude patterns and get clean filenames without %20. Free, no account needed for public repos.',
+      page_title: 'GitSlice — Download any GitHub folder, file or repo as a clean ZIP',
+      meta_desc: 'Download any GitHub folder, file or repo as a clean ZIP. Pick files, exclude patterns and get clean filenames without %20. Free for public repos.',
       skip: 'Skip to tool',
       brand_aria: 'GitSlice — back to top',
       nav_tool: 'Tool',
