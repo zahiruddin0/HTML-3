@@ -1,4 +1,4 @@
-const CACHE_NAME = 'waktu-solat-2027-oura-v4';
+const CACHE_NAME = 'waktu-solat-2027-oura-v5';
 const CACHE_PREFIX = 'waktu-solat-2027-oura-v';
 const PRECACHE = [
   './',
@@ -74,27 +74,59 @@ function staleWhileRevalidate(event, request) {
   });
 }
 
-// Navigasi halaman: network-first, fallback kepada ./index.html dalam cache.
-function networkFirstNavigation(request) {
-  const fallback = () => caches.match('./index.html')
-    .then((cached) => cached || caches.match(request, { ignoreSearch: true }))
-    .then((cached) => cached || Response.error());
+// Navigasi halaman: network-first dengan had masa.
+// Jika rangkaian lambat/menggantung, papar ./index.html daripada cache serta-merta
+// dan kemas kini cache di latar belakang supaya refresh tidak tersekat.
+const NAVIGATION_TIMEOUT_MS = 1500;
 
-  return fetch(request)
+function networkFirstNavigation(event, request) {
+  const cachedPromise = caches.match('./index.html')
+    .then((cached) => cached || caches.match(request, { ignoreSearch: true }))
+    .catch(() => undefined);
+
+  const networkPromise = fetch(request)
     .then(async (response) => {
       if (response && response.status === 200 && response.type === 'basic') {
-        try {
-          const cache = await caches.open(CACHE_NAME);
-          await cache.put('./index.html', response.clone());
-        } catch (err) {}
+        const copy = response.clone();
+        networkPromise.cacheTask = caches.open(CACHE_NAME)
+          .then((cache) => cache.put('./index.html', copy))
+          .catch(() => {});
+        return response;
       }
-      if (!response || !response.ok) {
-        const cached = await fallback();
-        if (cached && cached.ok) return cached;
-      }
-      return response;
+      const cached = await cachedPromise;
+      return (cached && cached.ok) ? cached : response;
     })
-    .catch(fallback);
+    .catch(async () => {
+      const cached = await cachedPromise;
+      return cached || Response.error();
+    });
+
+  // Kekalkan SW hidup sehingga rangkaian selesai dan cache dikemas kini,
+  // walaupun halaman sudah dijawab dengan salinan cache.
+  event.waitUntil(
+    networkPromise
+      .then((response) => networkPromise.cacheTask || undefined)
+      .catch(() => undefined)
+  );
+
+  return new Promise((resolve) => {
+    let settled = false;
+    let timer = 0;
+    const finish = (response) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(response);
+    };
+    timer = setTimeout(() => {
+      cachedPromise.then((cached) => {
+        if (cached && cached.ok) finish(cached);
+      });
+    }, NAVIGATION_TIMEOUT_MS);
+    networkPromise.then(finish, () => {
+      cachedPromise.then((cached) => finish(cached || Response.error()));
+    });
+  });
 }
 
 // Manifest PWA: network-first supaya perubahan display/ikon terus diambil semasa install.
@@ -118,7 +150,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   if (request.mode === 'navigate') {
-    event.respondWith(networkFirstNavigation(request));
+    event.respondWith(networkFirstNavigation(event, request));
     return;
   }
 
